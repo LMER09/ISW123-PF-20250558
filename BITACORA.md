@@ -20,3 +20,15 @@
 
 \- Commit: "Modelos de la capa Datos"
 
+
+
+\## 2026-12-07 · 2 h
+
+\- Hice: cree la base de datos Cine\_Centro\_Comercial en SQL Server con las tablas Pelicula, Sala, Asiento, Funcion y Boleto, con sus llaves y restricciones, y guarde el script en el repositorio. Despues cree la clase ConexionDB y probe la conexion.
+
+\- Problema: la conexion daba el error "Microsoft.Data.SqlClient is not supported on this platform".
+
+\- Como lo resolvi: el problema era la version del paquete. Instale la 7.0.1, y ahi funciono la conexion.
+
+\- Commit: "Script de la base de datos y prueba de conexion"
+
