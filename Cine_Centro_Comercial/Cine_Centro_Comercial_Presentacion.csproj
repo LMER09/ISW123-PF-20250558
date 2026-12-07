@@ -8,4 +8,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Cine_Negocio\Cine_Centro_Comercial_Negocio.csproj" />
+  </ItemGroup>
+
 </Project>
