@@ -11,11 +11,22 @@ namespace Cine_Centro_Comercial_Datos.Modelos
     // IDescuento da el descuento del cliente.
     public class Boleto : IComparable<Boleto>, IDescuento
     {
+        [ColumnaAtributo("Boleto")]
         public int Id { get; set; }
+
+        [ColumnaAtributo("Funcion")]
         public int FuncionId { get; set; }
+
+        [ColumnaAtributo("Asiento")]
         public int AsientoId { get; set; }
+
+        [ColumnaAtributo("Cliente")]
         public TipoCliente TipoCliente { get; set; }
+
+        [ColumnaAtributo("Precio")]
         public decimal Precio {  get; set; }
+
+        [ColumnaAtributo("Fecha")]
         public DateTime FechaVenta { get; set; }
 
         public Boleto()
@@ -31,7 +42,7 @@ namespace Cine_Centro_Comercial_Datos.Modelos
             this.FechaVenta = DateTime.Now;
         }
         // Compara este boleto con otro por la fecha de venta
-        public int CompareTo (Boleto otroBoleto)
+        public int CompareTo (Boleto? otroBoleto)
         {
          return FechaVenta.CompareTo(otroBoleto.FechaVenta);
         }

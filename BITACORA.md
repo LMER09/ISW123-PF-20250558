@@ -44,3 +44,15 @@
 
 \- Commit: "Interfaz IDescuento"
 
+
+
+\## 2026-12-08 · 49 min
+
+\- Hice: cree el atributo ColumnaAtributo y lo puse en las propiedades de Boleto y la clase Cartelera con IEnumerable
+
+\- Problema: ninguno.
+
+\- Como lo resolvi: no aplica.
+
+\- Commit: "Atributo Columna y Cartelera"
+
