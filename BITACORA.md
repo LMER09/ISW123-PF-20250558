@@ -70,5 +70,13 @@
 
 
 
+\## 2026-12-08 · 3 h
 
+\- Hice: En negocio cree la clase BoletoServicio para vender los boletos. Revisa que se elija al menos un asiento, que el asiento sea de la sala de la funcion y que no se venda dos veces en la misma funcion. Para esto ultimo cree la excepcion AsientoOcupadoException. Tambien cree el evento FuncionAgotada, que avisa cuando se vende el ultimo asiento de una funcion.
+
+\- Problema: al principio el evento se disparaba por cada boleto vendido y no tenia sentido.
+
+\- Como lo resolvi: lo cambie para que solo avise cuando la funcion se agota.
+
+\- Commit: "BoletoServicio, evento FuncionAgotada y excepción AsientoOcupadoException"
 
