@@ -32,3 +32,15 @@
 
 \- Commit: "Script de la base de datos y prueba de conexion"
 
+
+
+\## 2026-12-08 · 30 min
+
+\- Hice: cree la interfaz IDescuento en utilidades y la implemente en Boleto, junto con IComparable.
+
+\- Problema: pensaba que IComparable la tenia que crear yo.
+
+\- Como lo resolvi: vi que IComparable ya viene en C# y solo hay que implementarla. La que si cree yo fue IDescuento.
+
+\- Commit: "Interfaz IDescuento"
+
