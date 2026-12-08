@@ -10,8 +10,4 @@
     <ProjectReference Include="..\Cine_Datos\Cine_Centro_Comercial_Datos.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Servicios\" />
-  </ItemGroup>
-
 </Project>

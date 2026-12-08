@@ -56,3 +56,19 @@
 
 \- Commit: "Atributo Columna y Cartelera"
 
+
+
+\## 2026-12-08 · 2 h
+
+\- Hice: cree las clases DAL de cada tabla de la base de datos (PeliculaDAL, SalaDAL, AsientoDAL, FuncionDAL y BoletoDAL). Tambien cambie la interfaz IDescuento: la saque de Boleto y la implemente en la capa Negocio, en la clase CalculadoraDePrecio.
+
+\- Problema: ninguno.
+
+\- Como lo resolvi: no aplica.
+
+\- Commit: "Clases DAL y CalculadoraDePrecio"
+
+
+
+
+

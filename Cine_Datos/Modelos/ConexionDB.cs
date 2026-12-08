@@ -9,11 +9,11 @@ namespace Cine_Centro_Comercial_Datos.Modelos
         private static string cadena = "Server=.;Database=Cine_Centro_Comercial;" +
             "Trusted_Connection=True;TrustServerCertificate=True;";
 
-        // Abre la conexión de forma asíncrona
-        public static async Task<SqlConnection> ObtenerConexionAsync()
+        // Abre la conexion y la devuelve lista para usar
+        public static SqlConnection ObtenerConexion()
         {
             var con = new SqlConnection(cadena);
-            await con.OpenAsync();
+            con.Open();
             return con;
         }
     }
