@@ -152,3 +152,15 @@
 
 \- Commit: "Reflection sobre ColumnaAtributo en ReporteBoletos"
 
+
+
+\## 2026-12-09
+
+\- Hice: complete ReporteBoletos con GenerarTexto: titulos y filas con StringBuilder, precio y fecha con formato dominicano, y total por tipo de cliente con un Dictionary
+
+\- Problema: no aplica
+
+\- Como lo resolvi: no aplica
+
+\- Commit: "Reporte de boletos con StringBuilder y total por cliente"
+
