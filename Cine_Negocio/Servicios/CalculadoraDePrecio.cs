@@ -10,25 +10,22 @@ namespace Cine_Centro_Comercial_Negocio.Servicios
         // El precio base depende del tipo de sala
         public decimal PrecioBase(TipoSala tipo)
         {
-            switch (tipo)
+            decimal precio = tipo switch
             {
-                case TipoSala.TresD:
-                    return 450m;
-                case TipoSala.VIP:
-                    return 700m;
-                default:
-                    return 300m;
-            }
+                TipoSala.TresD => 450m,
+                TipoSala.VIP => 700m,
+                _ => 300m
+            };
+            return precio;
         }
         // Menores y tercera edad tienen 30%
         public decimal PorcentajeDescuento(TipoCliente tipo)
         {
-            decimal porcentaje = 0;
-
-            if (tipo == TipoCliente.Menores || tipo == TipoCliente.TerceraEdad)
+            decimal porcentaje = tipo switch
             {
-                porcentaje = 0.30m;
-            }
+                TipoCliente.Menores or TipoCliente.TerceraEdad => 0.30m,
+                _ => 0m
+            };
 
             return porcentaje;
         }

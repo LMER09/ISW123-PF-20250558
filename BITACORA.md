@@ -128,3 +128,15 @@
 
 \- Commit: "Metodos de extension y clase generica Resultado"
 
+
+
+\## 2026-12-09
+
+\- Hice: converti PrecioBase y PorcentajeDescuento a switch expression con patrones
+
+\- Problema: el enunciado pide switch expression con patrones y yo tenia switch normal
+
+\- Como lo resolvi: use los casos con => y el patron or para juntar menores y tercera edad
+
+\- Commit: "Switch expression con patrones en CalculadoraDePrecio"
+
