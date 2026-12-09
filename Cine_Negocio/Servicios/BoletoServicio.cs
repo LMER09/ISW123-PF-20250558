@@ -22,15 +22,45 @@ namespace Cine_Centro_Comercial_Negocio.Servicios
         }
 
         // Vende uno o varios boletos de una misma compra
-        public List<Boleto> VenderBoletos(Funcion funcion, TipoSala tipoSala, List<int> asientosIds, TipoCliente cliente)
+        public List<Boleto> VenderBoletos(Funcion funcion, Pelicula pelicula, TipoSala tipoSala, List<int> asientosIds, TipoCliente cliente)
         {
-            // Regla 7: debe elegir al menos un asiento
+            // Debe elegir al menos un asiento
             if (asientosIds.Count == 0)
             {
                 throw new ArgumentException("Debe elegir al menos un asiento.");
             }
 
-            // Regla 6: un asiento no se vende dos veces en la misma funcion
+            // No se vende si la funcion esta agotada
+            if (EstaAgotada(funcion))
+            {
+                throw new InvalidOperationException("La funcion esta agotada.");
+            }
+
+            // Los menores no pueden comprar para peliculas de adultos
+            if (cliente == TipoCliente.Menores && (pelicula.Clasificacion == "R" || pelicula.Clasificacion == "18+"))
+            {
+                throw new InvalidOperationException("Los menores no pueden comprar para esta pelicula.");
+            }
+
+            // El asiento debe ser de la sala de la funcion
+            List<Asiento> asientosSala = asientoDAL.ObtenerPorSala(funcion.SalaId);
+            foreach (int asientoId in asientosIds)
+            {
+                bool pertenece = false;
+                foreach (Asiento asiento in asientosSala)
+                {
+                    if (asiento.Id == asientoId)
+                    {
+                        pertenece = true;
+                    }
+                }
+                if (!pertenece)
+                {
+                    throw new InvalidOperationException("El asiento " + asientoId + " no pertenece a la sala de esta funcion.");
+                }
+            }
+
+            // Un asiento no se vende dos veces en la misma funcion
             List<Boleto> yaVendidos = boletoDAL.ObtenerPorFuncion(funcion.Id);
             foreach (int asientoId in asientosIds)
             {

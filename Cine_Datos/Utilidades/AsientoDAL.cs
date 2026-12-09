@@ -129,7 +129,7 @@ namespace Cine_Centro_Comercial_Datos.Utilidades
                 using (var cmd = new SqlCommand("DELETE FROM Asiento WHERE Id=@Id", con))
                 {
                     cmd.Parameters.AddWithValue("@Id", id);
-                    return cmd.ExecuteNonQuery() > 0;
+                    return cmd.ExecuteNonQuery() > 0; 
                 }
             }
             catch (SqlException ex) when (ex.Number == 547)

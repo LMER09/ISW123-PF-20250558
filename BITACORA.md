@@ -1,4 +1,4 @@
-\## 2026-12-06 · 30 min
+\## 2026-12-06
 
 \- Hice: cree las tres capas del proyecto: Datos, Negocio y Presentacion con sus carpetas.
 
@@ -10,7 +10,7 @@
 
 
 
-\## 2026-12-07 · 3 h 30 min
+\## 2026-12-07
 
 \- Hice: cree los modelos de la capa Datos: los enums TipoSala, TipoCliente y EstadoAsiento, el record Pelicula, la clase abstracta Sala con SalaNormal y SalaVip, y la clase Asiento, Funcion y Boleto. Boleto implementa IComparable para ordenarse por fecha de venta.
 
@@ -22,7 +22,7 @@
 
 
 
-\## 2026-12-07 · 2 h
+\## 2026-12-07
 
 \- Hice: cree la base de datos Cine\_Centro\_Comercial en SQL Server con las tablas Pelicula, Sala, Asiento, Funcion y Boleto, con sus llaves y restricciones, y guarde el script en el repositorio. Despues cree la clase ConexionDB y probe la conexion.
 
@@ -34,7 +34,7 @@
 
 
 
-\## 2026-12-08 · 30 min
+\## 2026-12-08
 
 \- Hice: cree la interfaz IDescuento en utilidades y la implemente en Boleto, junto con IComparable.
 
@@ -46,7 +46,7 @@
 
 
 
-\## 2026-12-08 · 49 min
+\## 2026-12-08
 
 \- Hice: cree el atributo ColumnaAtributo y lo puse en las propiedades de Boleto y la clase Cartelera con IEnumerable
 
@@ -58,7 +58,7 @@
 
 
 
-\## 2026-12-08 · 2 h
+\## 2026-12-08
 
 \- Hice: cree las clases DAL de cada tabla de la base de datos (PeliculaDAL, SalaDAL, AsientoDAL, FuncionDAL y BoletoDAL). Tambien cambie la interfaz IDescuento: la saque de Boleto y la implemente en la capa Negocio, en la clase CalculadoraDePrecio.
 
@@ -70,7 +70,7 @@
 
 
 
-\## 2026-12-08 · 3 h
+\## 2026-12-08
 
 \- Hice: En negocio cree la clase BoletoServicio para vender los boletos. Revisa que se elija al menos un asiento, que el asiento sea de la sala de la funcion y que no se venda dos veces en la misma funcion. Para esto ultimo cree la excepcion AsientoOcupadoException. Tambien cree el evento FuncionAgotada, que avisa cuando se vende el ultimo asiento de una funcion.
 
@@ -79,4 +79,16 @@
 \- Como lo resolvi: lo cambie para que solo avise cuando la funcion se agota.
 
 \- Commit: "BoletoServicio, evento FuncionAgotada y excepción AsientoOcupadoException"
+
+
+
+\## 2026-12-08
+
+\- Hice: Las clases BLL de peliculas, salas, funciones, asientos y boletos. La de salas crea los asientos al guardar la sala y la de funciones no deja que se choquen los horarios. Tambien termine BoletoServicio con las validaciones de la venta.
+
+\- Problema: la clase FuncionBLL se repetia en otro archivo y daba errores.
+
+\- Como lo resolvi: deje cada clase en su propio archivo.
+
+\- Commit: "Clases BLL y validaciones de BoletoServicio"
 
