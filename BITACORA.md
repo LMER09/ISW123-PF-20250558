@@ -116,3 +116,15 @@
 
 \- Commit: "Reorganice carpetas por capa"
 
+
+
+\## 2026-12-09
+
+\- Hice: cree la carpeta Utilidades en Negocio con la clase MetodosExtension (MonedaDO y NoImportanMayusculas) y la clase generica Resultado
+
+\- Problema: el enunciado dice que las extensiones van en Utilidades, pero no decia en que capa
+
+\- Como lo resolvi: las puse en Negocio porque son herramientas de la logica y Datos es solo para la base de datos
+
+\- Commit: "Metodos de extension y clase generica Resultado"
+
