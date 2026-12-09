@@ -1,8 +1,6 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
-using Cine_Centro_Comercial_Datos.Modelos;
 
-namespace Cine_Centro_Comercial_Datos.Utilidades
+namespace Cine_Centro_Comercial_Datos.Modelos
 {
     // Coleccion de funciones; IEnumerable permite recorrerla con foreach
     public class Cartelera : IEnumerable<Funcion>

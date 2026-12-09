@@ -1,7 +1,7 @@
 ﻿using Microsoft.Data.SqlClient;
 using Cine_Centro_Comercial_Datos.Modelos;
 
-namespace Cine_Centro_Comercial_Datos.Utilidades
+namespace Cine_Centro_Comercial_Datos.DAL
 {
     // Tabla Funcion
     public class FuncionDAL

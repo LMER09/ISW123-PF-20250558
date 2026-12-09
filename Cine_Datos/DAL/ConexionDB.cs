@@ -1,7 +1,7 @@
 ﻿using System.Threading.Tasks;
 using Microsoft.Data.SqlClient;
 
-namespace Cine_Centro_Comercial_Datos.Modelos
+namespace Cine_Centro_Comercial_Datos.DAL
 {
     public class ConexionDB
     {

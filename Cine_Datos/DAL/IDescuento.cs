@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Cine_Centro_Comercial_Datos.Utilidades
+namespace Cine_Centro_Comercial_Datos.DAL
 {
     // Contracto para recibir un descuento
     public interface IDescuento

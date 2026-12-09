@@ -1,10 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Cine_Centro_Comercial_Datos.Utilidades
+namespace Cine_Centro_Comercial_Datos.Modelos
 {
     // Atributo propio: marca una propiedad para que salga en el reporte
     public class ColumnaAtributo : Attribute

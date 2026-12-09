@@ -104,3 +104,15 @@
 
 \- Commit: "Suscriptores HistorialAgotadas y AvisoAgotadas"
 
+
+
+\## 2026-12-09
+
+\- Hice: reorganice las carpetas del proyecto. Datos queda con Modelos y DAL, y Negocio con Servicios
+
+\- Problema: los DAL y la interfaz de descuento estaban en una carpeta de utilidades que no les correspondia, y ConexionDB estaba con los modelos
+
+\- Como lo resolvi: renombre la carpeta a DAL, movi ConexionDB ahi, pase Cartelera y ColumnaAtributo a Modelos, y arregle los namespaces y los using
+
+\- Commit: "Reorganice carpetas por capa"
+

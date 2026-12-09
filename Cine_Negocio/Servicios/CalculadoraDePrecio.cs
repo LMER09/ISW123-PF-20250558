@@ -1,6 +1,6 @@
 ﻿using System;
 using Cine_Centro_Comercial_Datos.Modelos;
-using Cine_Centro_Comercial_Datos.Utilidades;
+using Cine_Centro_Comercial_Datos.DAL;
 
 namespace Cine_Centro_Comercial_Negocio.Servicios
 {
