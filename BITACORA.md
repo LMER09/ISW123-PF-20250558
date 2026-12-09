@@ -92,3 +92,15 @@
 
 \- Commit: "Clases BLL y validaciones de BoletoServicio"
 
+
+
+\## 2026-12-08
+
+\- Hice: cree las dos clases que se suscriben al evento FuncionAgotada: HistorialAgotadas, que guarda un registro de cada funcion que se agota, y AvisoAgotadas, que guarda el ultimo aviso para mostrarlo en pantalla.
+
+\- Problema: ninguno.
+
+\- Como lo resolvi: no aplica.
+
+\- Commit: "Suscriptores HistorialAgotadas y AvisoAgotadas"
+
