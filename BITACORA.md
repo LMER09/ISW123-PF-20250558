@@ -140,3 +140,15 @@
 
 \- Commit: "Switch expression con patrones en CalculadoraDePrecio"
 
+
+
+\## 2026-12-09
+
+\- Hice: cree la clase ReporteBoletos que lee con reflection las propiedades de Boleto marcadas con ColumnaAtributo, usando typeof(Boleto).GetProperties() y GetCustomAttribute para sacar su titulo
+
+\- Problema: no aplica
+
+\- Como lo resolvi: no aplica
+
+\- Commit: "Reflection sobre ColumnaAtributo en ReporteBoletos"
+
