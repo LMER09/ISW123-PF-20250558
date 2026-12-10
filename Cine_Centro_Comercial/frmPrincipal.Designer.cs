@@ -200,6 +200,7 @@
             btnFunciones.Text = "Funciones";
             btnFunciones.TextAlign = ContentAlignment.MiddleLeft;
             btnFunciones.UseVisualStyleBackColor = true;
+            btnFunciones.Click += btnFunciones_Click;
             // 
             // btnEmpleados
             // 

@@ -248,3 +248,13 @@
 
 - Commit: "Pantalla de Salas y botón actualizar"
 
+## 2026-12-10
+
+- Hice: la pantalla de Funciones (guardar, actualizar, limpiar, eliminar y buscador por pelicula).
+
+- Problema: la tabla mostraba los Id de la pelicula y la sala en vez de los nombres.
+
+- Como lo resolvi: cree la clase FuncionLista en Utilidades y el metodo ObtenerLista en FuncionBLL, que busca los nombres.
+
+- Commit: "Pantalla de Funciones con buscador"
+

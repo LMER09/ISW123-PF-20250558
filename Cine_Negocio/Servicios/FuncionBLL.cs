@@ -1,5 +1,6 @@
 ﻿using Cine_Centro_Comercial_Datos.Modelos;
 using Cine_Centro_Comercial_Datos.DAL;
+using Cine_Centro_Comercial_Negocio.Utilidades;
 
 namespace Cine_Centro_Comercial_Negocio.Servicios
 {
@@ -12,6 +13,7 @@ namespace Cine_Centro_Comercial_Negocio.Servicios
         private FuncionDAL dal = new FuncionDAL();
         private PeliculaDAL peliculaDAL = new PeliculaDAL();
         private BoletoDAL boletoDAL = new BoletoDAL();
+        private SalaDAL salaDAL = new SalaDAL();
 
         // Programa una funcion nueva
         public string Registrar(Funcion f)
@@ -74,6 +76,45 @@ namespace Cine_Centro_Comercial_Negocio.Servicios
         public List<Funcion> ObtenerTodos()
         {
             return dal.ObtenerTodos();
+        }
+        // Devuelve las funciones con los nombres, filtradas por pelicula
+        public List<FuncionLista> ObtenerLista(string buscar)
+        {
+            List<FuncionLista> lista = new List<FuncionLista>();
+            List<Pelicula> peliculas = peliculaDAL.ObtenerTodos();
+            List<Sala> salas = salaDAL.ObtenerTodos();
+
+            foreach (Funcion f in dal.ObtenerTodos())
+            {
+                FuncionLista item = new FuncionLista();
+                item.Id = f.Id;
+                item.PeliculaId = f.PeliculaId;
+                item.SalaId = f.SalaId;
+                item.FechaHora = f.FechaHora;
+
+                foreach (Pelicula p in peliculas)
+                {
+                    if (p.Id == f.PeliculaId)
+                    {
+                        item.Pelicula = p.Titulo;
+                    }
+                }
+
+                foreach (Sala s in salas)
+                {
+                    if (s.Id == f.SalaId)
+                    {
+                        item.Sala = s.Nombre;
+                    }
+                }
+
+                if (item.Pelicula.NoImportanMayusculas(buscar))
+                {
+                    lista.Add(item);
+                }
+            }
+
+            return lista;
         }
 
         // Cambia los datos de una funcion
@@ -143,6 +184,11 @@ namespace Cine_Centro_Comercial_Negocio.Servicios
         {
             try
             {
+                // Si ya vendio boletos, no se puede eliminar
+                List<Boleto> vendidos = boletoDAL.ObtenerPorFuncion(id);
+                if (vendidos.Count > 0)
+                    return "ERROR: No se puede eliminar: la funcion ya tiene boletos vendidos.";
+
                 bool ok = dal.Eliminar(id);
                 return ok
                     ? "OK: Funcion eliminada exitosamente."

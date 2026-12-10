@@ -75,5 +75,10 @@ namespace Cine_Centro_Comercial
         {
             AbrirPantalla(new frmSalas(), btnSalas);
         }
+
+        private void btnFunciones_Click(object sender, EventArgs e)
+        {
+            AbrirPantalla(new frmFunciones(), btnFunciones);
+        }
     }
 }
