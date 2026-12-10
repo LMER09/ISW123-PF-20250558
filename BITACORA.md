@@ -164,3 +164,15 @@
 
 \- Commit: "Reporte de boletos con StringBuilder y total por cliente"
 
+
+
+\## 2026-12-09
+
+\- Hice: agregue a ReporteBoletos un filtro con lambda y la exportacion del reporte a un archivo con async, progreso y cancelacion
+
+\- Problema: no aplica
+
+\- Como lo resolvi: no aplica
+
+\- Commit: "Filtro con lambda y exportacion async en ReporteBoletos"
+

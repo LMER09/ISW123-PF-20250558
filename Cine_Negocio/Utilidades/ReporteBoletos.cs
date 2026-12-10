@@ -86,6 +86,8 @@ namespace Cine_Centro_Comercial_Negocio.Utilidades
                 }
                 sb.AppendLine();
             }
+
+
             // Total vendido por tipo de cliente
             Dictionary<TipoCliente, decimal> totales = new Dictionary<TipoCliente, decimal>();
 
@@ -108,6 +110,44 @@ namespace Cine_Centro_Comercial_Negocio.Utilidades
             }
 
             return sb.ToString();
+        }
+        // Devuelve solo los boletos que cumplen la condicion que se le pase
+        public List<Boleto> Filtrar(List<Boleto> boletos, Func<Boleto, bool> condicion)
+        {
+            List<Boleto> filtrados = new List<Boleto>();
+
+            foreach (Boleto boleto in boletos)
+            {
+                if (condicion(boleto))
+                {
+                    filtrados.Add(boleto);
+                }
+            }
+
+            return filtrados;
+        }
+        // Guarda el reporte en un archivo, con progreso y opcion de cancelar
+        public async Task ExportarAsync(List<Boleto> boletos, string ruta, IProgress<int> progreso, CancellationToken cancelacion)
+        {
+            // Se arma el reporte y se separa en lineas
+            string[] lineas = GenerarTexto(boletos).Split(Environment.NewLine);
+
+            using (StreamWriter archivo = new StreamWriter(ruta))
+            {
+                for (int i = 0; i < lineas.Length; i++)
+                {
+                    // Si el usuario cancelo, se detiene aqui
+                    cancelacion.ThrowIfCancellationRequested();
+
+                    await archivo.WriteLineAsync(lineas[i]);
+
+                    // Pausa corta para que se pueda ver el progreso y cancelar
+                    await Task.Delay(100, cancelacion);
+
+                    // Avisa el porcentaje que lleva
+                    progreso.Report((i + 1) * 100 / lineas.Length);
+                }
+            }
         }
     }
 }
