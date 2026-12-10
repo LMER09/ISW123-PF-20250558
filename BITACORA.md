@@ -1,250 +1,250 @@
-\## 2026-12-06
+## 2026-12-06
 
-\- Hice: cree las tres capas del proyecto: Datos, Negocio y Presentacion con sus carpetas.
+- Hice: cree las tres capas del proyecto: Datos, Negocio y Presentacion con sus carpetas.
 
-\- Problema: ninguno.
+- Problema: ninguno.
 
-\- Como lo resolvi: no aplica.
+- Como lo resolvi: no aplica.
 
-\- Commit: "Arquitectura en tres capas"
+- Commit: "Arquitectura en tres capas"
 
 
 
-\## 2026-12-07
+## 2026-12-07
 
-\- Hice: cree los modelos de la capa Datos: los enums TipoSala, TipoCliente y EstadoAsiento, el record Pelicula, la clase abstracta Sala con SalaNormal y SalaVip, y la clase Asiento, Funcion y Boleto. Boleto implementa IComparable para ordenarse por fecha de venta.
+- Hice: cree los modelos de la capa Datos: los enums TipoSala, TipoCliente y EstadoAsiento, el record Pelicula, la clase abstracta Sala con SalaNormal y SalaVip, y la clase Asiento, Funcion y Boleto. Boleto implementa IComparable para ordenarse por fecha de venta.
 
-\- Problema: dudaba que clases necesitaba y en que carpeta iba cada una.
+- Problema: dudaba que clases necesitaba y en que carpeta iba cada una.
 
-\- Como lo resolvi: hice una clase por cada tabla de la base de datos y puse las entidades en la carpeta Modelos.
+- Como lo resolvi: hice una clase por cada tabla de la base de datos y puse las entidades en la carpeta Modelos.
 
-\- Commit: "Modelos de la capa Datos"
+- Commit: "Modelos de la capa Datos"
 
 
 
-\## 2026-12-07
+## 2026-12-07
 
-\- Hice: cree la base de datos Cine\_Centro\_Comercial en SQL Server con las tablas Pelicula, Sala, Asiento, Funcion y Boleto, con sus llaves y restricciones, y guarde el script en el repositorio. Despues cree la clase ConexionDB y probe la conexion.
+- Hice: cree la base de datos Cine\_Centro\_Comercial en SQL Server con las tablas Pelicula, Sala, Asiento, Funcion y Boleto, con sus llaves y restricciones, y guarde el script en el repositorio. Despues cree la clase ConexionDB y probe la conexion.
 
-\- Problema: la conexion daba el error "Microsoft.Data.SqlClient is not supported on this platform".
+- Problema: la conexion daba el error "Microsoft.Data.SqlClient is not supported on this platform".
 
-\- Como lo resolvi: el problema era la version del paquete. Instale la 7.0.1, y ahi funciono la conexion.
+- Como lo resolvi: el problema era la version del paquete. Instale la 7.0.1, y ahi funciono la conexion.
 
-\- Commit: "Script de la base de datos y prueba de conexion"
+- Commit: "Script de la base de datos y prueba de conexion"
 
 
 
-\## 2026-12-08
+## 2026-12-08
 
-\- Hice: cree la interfaz IDescuento en utilidades y la implemente en Boleto, junto con IComparable.
+- Hice: cree la interfaz IDescuento en utilidades y la implemente en Boleto, junto con IComparable.
 
-\- Problema: pensaba que IComparable la tenia que crear yo.
+- Problema: pensaba que IComparable la tenia que crear yo.
 
-\- Como lo resolvi: vi que IComparable ya viene en C# y solo hay que implementarla. La que si cree yo fue IDescuento.
+- Como lo resolvi: vi que IComparable ya viene en C# y solo hay que implementarla. La que si cree yo fue IDescuento.
 
-\- Commit: "Interfaz IDescuento"
+- Commit: "Interfaz IDescuento"
 
 
 
-\## 2026-12-08
+## 2026-12-08
 
-\- Hice: cree el atributo ColumnaAtributo y lo puse en las propiedades de Boleto y la clase Cartelera con IEnumerable
+- Hice: cree el atributo ColumnaAtributo y lo puse en las propiedades de Boleto y la clase Cartelera con IEnumerable
 
-\- Problema: ninguno.
+- Problema: ninguno.
 
-\- Como lo resolvi: no aplica.
+- Como lo resolvi: no aplica.
 
-\- Commit: "Atributo Columna y Cartelera"
+- Commit: "Atributo Columna y Cartelera"
 
 
 
-\## 2026-12-08
+## 2026-12-08
 
-\- Hice: cree las clases DAL de cada tabla de la base de datos (PeliculaDAL, SalaDAL, AsientoDAL, FuncionDAL y BoletoDAL). Tambien cambie la interfaz IDescuento: la saque de Boleto y la implemente en la capa Negocio, en la clase CalculadoraDePrecio.
+- Hice: cree las clases DAL de cada tabla de la base de datos (PeliculaDAL, SalaDAL, AsientoDAL, FuncionDAL y BoletoDAL). Tambien cambie la interfaz IDescuento: la saque de Boleto y la implemente en la capa Negocio, en la clase CalculadoraDePrecio.
 
-\- Problema: ninguno.
+- Problema: ninguno.
 
-\- Como lo resolvi: no aplica.
+- Como lo resolvi: no aplica.
 
-\- Commit: "Clases DAL y CalculadoraDePrecio"
+- Commit: "Clases DAL y CalculadoraDePrecio"
 
 
 
-\## 2026-12-08
+## 2026-12-08
 
-\- Hice: En negocio cree la clase BoletoServicio para vender los boletos. Revisa que se elija al menos un asiento, que el asiento sea de la sala de la funcion y que no se venda dos veces en la misma funcion. Para esto ultimo cree la excepcion AsientoOcupadoException. Tambien cree el evento FuncionAgotada, que avisa cuando se vende el ultimo asiento de una funcion.
+- Hice: En negocio cree la clase BoletoServicio para vender los boletos. Revisa que se elija al menos un asiento, que el asiento sea de la sala de la funcion y que no se venda dos veces en la misma funcion. Para esto ultimo cree la excepcion AsientoOcupadoException. Tambien cree el evento FuncionAgotada, que avisa cuando se vende el ultimo asiento de una funcion.
 
-\- Problema: al principio el evento se disparaba por cada boleto vendido y no tenia sentido.
+- Problema: al principio el evento se disparaba por cada boleto vendido y no tenia sentido.
 
-\- Como lo resolvi: lo cambie para que solo avise cuando la funcion se agota.
+- Como lo resolvi: lo cambie para que solo avise cuando la funcion se agota.
 
-\- Commit: "BoletoServicio, evento FuncionAgotada y excepción AsientoOcupadoException"
+- Commit: "BoletoServicio, evento FuncionAgotada y excepción AsientoOcupadoException"
 
 
 
-\## 2026-12-08
+## 2026-12-08
 
-\- Hice: Las clases BLL de peliculas, salas, funciones, asientos y boletos. La de salas crea los asientos al guardar la sala y la de funciones no deja que se choquen los horarios. Tambien termine BoletoServicio con las validaciones de la venta.
+- Hice: Las clases BLL de peliculas, salas, funciones, asientos y boletos. La de salas crea los asientos al guardar la sala y la de funciones no deja que se choquen los horarios. Tambien termine BoletoServicio con las validaciones de la venta.
 
-\- Problema: la clase FuncionBLL se repetia en otro archivo y daba errores.
+- Problema: la clase FuncionBLL se repetia en otro archivo y daba errores.
 
-\- Como lo resolvi: deje cada clase en su propio archivo.
+- Como lo resolvi: deje cada clase en su propio archivo.
 
-\- Commit: "Clases BLL y validaciones de BoletoServicio"
+- Commit: "Clases BLL y validaciones de BoletoServicio"
 
 
 
-\## 2026-12-08
+## 2026-12-08
 
-\- Hice: cree las dos clases que se suscriben al evento FuncionAgotada: HistorialAgotadas, que guarda un registro de cada funcion que se agota, y AvisoAgotadas, que guarda el ultimo aviso para mostrarlo en pantalla.
+- Hice: cree las dos clases que se suscriben al evento FuncionAgotada: HistorialAgotadas, que guarda un registro de cada funcion que se agota, y AvisoAgotadas, que guarda el ultimo aviso para mostrarlo en pantalla.
 
-\- Problema: ninguno.
+- Problema: ninguno.
 
-\- Como lo resolvi: no aplica.
+- Como lo resolvi: no aplica.
 
-\- Commit: "Suscriptores HistorialAgotadas y AvisoAgotadas"
+- Commit: "Suscriptores HistorialAgotadas y AvisoAgotadas"
 
 
 
-\## 2026-12-09
+## 2026-12-09
 
-\- Hice: reorganice las carpetas del proyecto. Datos queda con Modelos y DAL, y Negocio con Servicios
+- Hice: reorganice las carpetas del proyecto. Datos queda con Modelos y DAL, y Negocio con Servicios
 
-\- Problema: los DAL y la interfaz de descuento estaban en una carpeta de utilidades que no les correspondia, y ConexionDB estaba con los modelos
+- Problema: los DAL y la interfaz de descuento estaban en una carpeta de utilidades que no les correspondia, y ConexionDB estaba con los modelos
 
-\- Como lo resolvi: renombre la carpeta a DAL, movi ConexionDB ahi, pase Cartelera y ColumnaAtributo a Modelos, y arregle los namespaces y los using
+- Como lo resolvi: renombre la carpeta a DAL, movi ConexionDB ahi, pase Cartelera y ColumnaAtributo a Modelos, y arregle los namespaces y los using
 
-\- Commit: "Reorganice carpetas por capa"
+- Commit: "Reorganice carpetas por capa"
 
 
 
-\## 2026-12-09
+## 2026-12-09
 
-\- Hice: cree la carpeta Utilidades en Negocio con la clase MetodosExtension (MonedaDO y NoImportanMayusculas) y la clase generica Resultado
+- Hice: cree la carpeta Utilidades en Negocio con la clase MetodosExtension (MonedaDO y NoImportanMayusculas) y la clase generica Resultado
 
-\- Problema: el enunciado dice que las extensiones van en Utilidades, pero no decia en que capa
+- Problema: el enunciado dice que las extensiones van en Utilidades, pero no decia en que capa
 
-\- Como lo resolvi: las puse en Negocio porque son herramientas de la logica y Datos es solo para la base de datos
+- Como lo resolvi: las puse en Negocio porque son herramientas de la logica y Datos es solo para la base de datos
 
-\- Commit: "Metodos de extension y clase generica Resultado"
+- Commit: "Metodos de extension y clase generica Resultado"
 
 
 
-\## 2026-12-09
+## 2026-12-09
 
-\- Hice: converti PrecioBase y PorcentajeDescuento a switch expression con patrones
+- Hice: converti PrecioBase y PorcentajeDescuento a switch expression con patrones
 
-\- Problema: el enunciado pide switch expression con patrones y yo tenia switch normal
+- Problema: el enunciado pide switch expression con patrones y yo tenia switch normal
 
-\- Como lo resolvi: use los casos con => y el patron or para juntar menores y tercera edad
+- Como lo resolvi: use los casos con => y el patron or para juntar menores y tercera edad
 
-\- Commit: "Switch expression con patrones en CalculadoraDePrecio"
+- Commit: "Switch expression con patrones en CalculadoraDePrecio"
 
 
 
-\## 2026-12-09
+## 2026-12-09
 
-\- Hice: cree la clase ReporteBoletos que lee con reflection las propiedades de Boleto marcadas con ColumnaAtributo, usando typeof(Boleto).GetProperties() y GetCustomAttribute para sacar su titulo
+- Hice: cree la clase ReporteBoletos que lee con reflection las propiedades de Boleto marcadas con ColumnaAtributo, usando typeof(Boleto).GetProperties() y GetCustomAttribute para sacar su titulo
 
-\- Problema: no aplica
+- Problema: no aplica
 
-\- Como lo resolvi: no aplica
+- Como lo resolvi: no aplica
 
-\- Commit: "Reflection sobre ColumnaAtributo en ReporteBoletos"
+- Commit: "Reflection sobre ColumnaAtributo en ReporteBoletos"
 
 
 
-\## 2026-12-09
+## 2026-12-09
 
-\- Hice: complete ReporteBoletos con GenerarTexto: titulos y filas con StringBuilder, precio y fecha con formato dominicano, y total por tipo de cliente con un Dictionary
+- Hice: complete ReporteBoletos con GenerarTexto: titulos y filas con StringBuilder, precio y fecha con formato dominicano, y total por tipo de cliente con un Dictionary
 
-\- Problema: no aplica
+- Problema: no aplica
 
-\- Como lo resolvi: no aplica
+- Como lo resolvi: no aplica
 
-\- Commit: "Reporte de boletos con StringBuilder y total por cliente"
+- Commit: "Reporte de boletos con StringBuilder y total por cliente"
 
 
 
-\## 2026-12-09
+## 2026-12-09
 
-\- Hice: agregue a ReporteBoletos un filtro con lambda y la exportacion del reporte a un archivo con async, progreso y cancelacion
+- Hice: agregue a ReporteBoletos un filtro con lambda y la exportacion del reporte a un archivo con async, progreso y cancelacion
 
-\- Problema: no aplica
+- Problema: no aplica
 
-\- Como lo resolvi: no aplica
+- Como lo resolvi: no aplica
 
-\- Commit: "Filtro con lambda y exportacion async en ReporteBoletos"
+- Commit: "Filtro con lambda y exportacion async en ReporteBoletos"
 
 
 
-\## 2026-12-09
+## 2026-12-09
 
-\- Hice: la tabla Empleado con su enum de roles, la clase, el DAL y el BLL con inicio de sesion.
+- Hice: la tabla Empleado con su enum de roles, la clase, el DAL y el BLL con inicio de sesion.
 
-\- Problema: no aplica
+- Problema: no aplica
 
-\- Como lo resolvi: no aplica
+- Como lo resolvi: no aplica
 
-\- Commit: "Empleado: tabla, modelo, DAL y BLL"
+- Commit: "Empleado: tabla, modelo, DAL y BLL"
 
 
 
-\## 2026-12-10
+## 2026-12-10
 
-\- Hice: el formulario de login, que valida el usuario y la clave con EmpleadoBLL y deja entrar con el rol del empleado.
+- Hice: el formulario de login, que valida el usuario y la clave con EmpleadoBLL y deja entrar con el rol del empleado.
 
-\- Problema: no aplica
+- Problema: no aplica
 
-\- Como lo resolvi: no aplica
+- Como lo resolvi: no aplica
 
-\- Commit: "Pantalla de login"
+- Commit: "Pantalla de login"
 
 
 
-\## 2026-12-10
+## 2026-12-10
 
-\- Hice: la ventana principal con el menu lateral, el logo, el usuario y el rol, y los botones segun el rol.
+- Hice: la ventana principal con el menu lateral, el logo, el usuario y el rol, y los botones segun el rol.
 
-\- Problema: no aplica
+- Problema: no aplica
 
-\- Como lo resolvi: no aplica
+- Como lo resolvi: no aplica
 
-\- Commit: "Ventana principal con menu lateral y roles"
+- Commit: "Ventana principal con menu lateral y roles"
 
 
 
-\## 2026-12-10
+## 2026-12-10
 
-\- Hice: agregue el boton Inicio al menu para volver al logo.
+- Hice: agregue el boton Inicio al menu para volver al logo.
 
-\- Problema: no aplica
+- Problema: no aplica
 
-\- Como lo resolvi: no aplica
+- Como lo resolvi: no aplica
 
-\- Commit: "Boton Inicio en el menu principal"
+- Commit: "Boton Inicio en el menu principal"
 
 
 
-\## 2026-12-10
+## 2026-12-10
 
-\- Hice: la pantalla de Peliculas con guardar, limpiar, eliminar y buscar, y el boton Volver al inicio.
+- Hice: la pantalla de Peliculas con guardar, limpiar, eliminar y buscar, y el boton Volver al inicio.
 
-\- Problema: no aplica
+- Problema: no aplica
 
-\- Como lo resolvi: no aplica
+- Como lo resolvi: no aplica
 
-\- Commit: "Pantalla de Peliculas"
+- Commit: "Pantalla de Peliculas"
 
 
 
-\## 2026-12-10
+## 2026-12-10
 
-\- Hice: la pantalla de Salas (guardar, actualizar, limpiar y eliminar) y el boton Actualizar en Peliculas.
+- Hice: la pantalla de Salas (guardar, actualizar, limpiar y eliminar) y el boton Actualizar en Peliculas.
 
-\- Problema: no aplica
+- Problema: no aplica
 
-\- Como lo resolvi: no aplica
+- Como lo resolvi: no aplica
 
-\- Commit: "Pantalla de Salas y botón actualizar"
+- Commit: "Pantalla de Salas y botón actualizar"
 
