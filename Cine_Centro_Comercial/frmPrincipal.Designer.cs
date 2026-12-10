@@ -43,6 +43,7 @@
             btnCerrarSesion = new Button();
             pnlContenido = new Panel();
             picInicio = new PictureBox();
+            btnInicio = new Button();
             pnlMenu.SuspendLayout();
             pnlContenido.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picInicio).BeginInit();
@@ -51,6 +52,7 @@
             // pnlMenu
             // 
             pnlMenu.BackColor = Color.FromArgb(27, 31, 59);
+            pnlMenu.Controls.Add(btnInicio);
             pnlMenu.Controls.Add(pnlLinea);
             pnlMenu.Controls.Add(lblBienvenido);
             pnlMenu.Controls.Add(lblRol);
@@ -117,7 +119,7 @@
             btnVenta.FlatAppearance.BorderSize = 0;
             btnVenta.FlatStyle = FlatStyle.Flat;
             btnVenta.ForeColor = Color.White;
-            btnVenta.Location = new Point(0, 120);
+            btnVenta.Location = new Point(0, 165);
             btnVenta.Name = "btnVenta";
             btnVenta.Padding = new Padding(20, 0, 0, 0);
             btnVenta.Size = new Size(200, 45);
@@ -131,7 +133,7 @@
             btnBoletos.FlatAppearance.BorderSize = 0;
             btnBoletos.FlatStyle = FlatStyle.Flat;
             btnBoletos.ForeColor = Color.White;
-            btnBoletos.Location = new Point(0, 300);
+            btnBoletos.Location = new Point(0, 345);
             btnBoletos.Name = "btnBoletos";
             btnBoletos.Padding = new Padding(20, 0, 0, 0);
             btnBoletos.Size = new Size(200, 45);
@@ -145,7 +147,7 @@
             btnPeliculas.FlatAppearance.BorderSize = 0;
             btnPeliculas.FlatStyle = FlatStyle.Flat;
             btnPeliculas.ForeColor = Color.White;
-            btnPeliculas.Location = new Point(0, 165);
+            btnPeliculas.Location = new Point(0, 210);
             btnPeliculas.Name = "btnPeliculas";
             btnPeliculas.Padding = new Padding(20, 0, 0, 0);
             btnPeliculas.Size = new Size(200, 45);
@@ -159,7 +161,7 @@
             btnSalas.FlatAppearance.BorderSize = 0;
             btnSalas.FlatStyle = FlatStyle.Flat;
             btnSalas.ForeColor = Color.White;
-            btnSalas.Location = new Point(0, 210);
+            btnSalas.Location = new Point(0, 255);
             btnSalas.Name = "btnSalas";
             btnSalas.Padding = new Padding(20, 0, 0, 0);
             btnSalas.Size = new Size(200, 45);
@@ -173,7 +175,7 @@
             btnFunciones.FlatAppearance.BorderSize = 0;
             btnFunciones.FlatStyle = FlatStyle.Flat;
             btnFunciones.ForeColor = Color.White;
-            btnFunciones.Location = new Point(0, 255);
+            btnFunciones.Location = new Point(0, 300);
             btnFunciones.Name = "btnFunciones";
             btnFunciones.Padding = new Padding(20, 0, 0, 0);
             btnFunciones.Size = new Size(200, 45);
@@ -187,7 +189,7 @@
             btnEmpleados.FlatAppearance.BorderSize = 0;
             btnEmpleados.FlatStyle = FlatStyle.Flat;
             btnEmpleados.ForeColor = Color.White;
-            btnEmpleados.Location = new Point(0, 345);
+            btnEmpleados.Location = new Point(0, 390);
             btnEmpleados.Name = "btnEmpleados";
             btnEmpleados.Padding = new Padding(20, 0, 0, 0);
             btnEmpleados.Size = new Size(200, 45);
@@ -235,6 +237,21 @@
             picInicio.TabIndex = 0;
             picInicio.TabStop = false;
             // 
+            // btnInicio
+            // 
+            btnInicio.FlatAppearance.BorderSize = 0;
+            btnInicio.FlatStyle = FlatStyle.Flat;
+            btnInicio.ForeColor = Color.White;
+            btnInicio.Location = new Point(0, 120);
+            btnInicio.Name = "btnInicio";
+            btnInicio.Padding = new Padding(20, 0, 0, 0);
+            btnInicio.Size = new Size(200, 45);
+            btnInicio.TabIndex = 9;
+            btnInicio.Text = "Inicio";
+            btnInicio.TextAlign = ContentAlignment.MiddleLeft;
+            btnInicio.UseVisualStyleBackColor = true;
+            btnInicio.Click += btnInicio_Click;
+            // 
             // frmPrincipal
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -268,5 +285,6 @@
         private Label lblBienvenido;
         private Panel pnlLinea;
         private PictureBox picInicio;
+        private Button btnInicio;
     }
 }

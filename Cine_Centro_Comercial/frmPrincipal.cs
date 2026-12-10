@@ -45,10 +45,18 @@ namespace Cine_Centro_Comercial
             pnlContenido.Controls.Add(pantalla);
             pantalla.Show();
         }
+        private void btnInicio_Click(object sender, EventArgs e)
+        {
+            MarcarBoton(btnInicio);
+            pnlContenido.Controls.Clear();
+            pnlContenido.Controls.Add(picInicio);
 
+        }
         private void btnCerrarSesion_Click(object sender, EventArgs e)
         {
             Close();
         }
+
+        
     }
 }

@@ -212,3 +212,15 @@
 
 \- Commit: "Ventana principal con menu lateral y roles"
 
+
+
+\## 2026-12-10
+
+\- Hice: agregue el boton Inicio al menu para volver al logo.
+
+\- Problema: no aplica
+
+\- Como lo resolvi: no aplica
+
+\- Commit: "Boton Inicio en el menu principal"
+
