@@ -10,6 +10,7 @@ namespace Cine_Centro_Comercial
 
             lblBienvenido.Text = "Usuario: " + empleado.Usuario;
             lblRol.Text = "Rol: " + empleado.Rol;
+            MarcarBoton(btnInicio);
 
             // El cajero solo puede vender y ver boletos
             if (empleado.Rol == RolEmpleado.Cajero)
@@ -45,18 +46,29 @@ namespace Cine_Centro_Comercial
             pnlContenido.Controls.Add(pantalla);
             pantalla.Show();
         }
-        private void btnInicio_Click(object sender, EventArgs e)
+
+        // Vuelve a mostrar el logo
+        public void MostrarInicio()
         {
             MarcarBoton(btnInicio);
             pnlContenido.Controls.Clear();
             pnlContenido.Controls.Add(picInicio);
-
         }
+
+        private void btnInicio_Click(object sender, EventArgs e)
+        {
+            MostrarInicio();
+        }
+
+        private void btnPeliculas_Click(object sender, EventArgs e)
+        {
+            AbrirPantalla(new frmPeliculas(), btnPeliculas);
+        }
+
+        // Sale del programa
         private void btnCerrarSesion_Click(object sender, EventArgs e)
         {
             Close();
         }
-
-        
     }
 }

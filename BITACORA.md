@@ -224,3 +224,15 @@
 
 \- Commit: "Boton Inicio en el menu principal"
 
+
+
+\## 2026-12-10
+
+\- Hice: la pantalla de Peliculas con guardar, limpiar, eliminar y buscar, y el boton Volver al inicio.
+
+\- Problema: no aplica
+
+\- Como lo resolvi: no aplica
+
+\- Commit: "Pantalla de Peliculas"
+

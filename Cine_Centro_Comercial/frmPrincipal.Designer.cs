@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmPrincipal));
             pnlMenu = new Panel();
+            btnInicio = new Button();
             pnlLinea = new Panel();
             lblBienvenido = new Label();
             lblRol = new Label();
@@ -43,7 +44,6 @@
             btnCerrarSesion = new Button();
             pnlContenido = new Panel();
             picInicio = new PictureBox();
-            btnInicio = new Button();
             pnlMenu.SuspendLayout();
             pnlContenido.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picInicio).BeginInit();
@@ -67,14 +67,29 @@
             pnlMenu.Dock = DockStyle.Left;
             pnlMenu.Location = new Point(0, 0);
             pnlMenu.Name = "pnlMenu";
-            pnlMenu.Size = new Size(200, 603);
+            pnlMenu.Size = new Size(200, 556);
             pnlMenu.TabIndex = 0;
+            // 
+            // btnInicio
+            // 
+            btnInicio.FlatAppearance.BorderSize = 0;
+            btnInicio.FlatStyle = FlatStyle.Flat;
+            btnInicio.ForeColor = Color.White;
+            btnInicio.Location = new Point(0, 120);
+            btnInicio.Name = "btnInicio";
+            btnInicio.Padding = new Padding(20, 0, 0, 0);
+            btnInicio.Size = new Size(200, 45);
+            btnInicio.TabIndex = 9;
+            btnInicio.Text = "Inicio";
+            btnInicio.TextAlign = ContentAlignment.MiddleLeft;
+            btnInicio.UseVisualStyleBackColor = true;
+            btnInicio.Click += btnInicio_Click;
             // 
             // pnlLinea
             // 
             pnlLinea.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             pnlLinea.BackColor = Color.FromArgb(70, 78, 110);
-            pnlLinea.Location = new Point(20, 480);
+            pnlLinea.Location = new Point(20, 433);
             pnlLinea.Name = "pnlLinea";
             pnlLinea.Size = new Size(160, 1);
             pnlLinea.TabIndex = 8;
@@ -85,7 +100,7 @@
             lblBienvenido.AutoSize = true;
             lblBienvenido.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblBienvenido.ForeColor = Color.White;
-            lblBienvenido.Location = new Point(20, 495);
+            lblBienvenido.Location = new Point(20, 448);
             lblBienvenido.Name = "lblBienvenido";
             lblBienvenido.Size = new Size(83, 20);
             lblBienvenido.TabIndex = 0;
@@ -97,7 +112,7 @@
             lblRol.AutoSize = true;
             lblRol.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblRol.ForeColor = Color.Silver;
-            lblRol.Location = new Point(20, 520);
+            lblRol.Location = new Point(20, 473);
             lblRol.Name = "lblRol";
             lblRol.Size = new Size(18, 20);
             lblRol.TabIndex = 1;
@@ -155,6 +170,7 @@
             btnPeliculas.Text = "Peliculas";
             btnPeliculas.TextAlign = ContentAlignment.MiddleLeft;
             btnPeliculas.UseVisualStyleBackColor = true;
+            btnPeliculas.Click += btnPeliculas_Click;
             // 
             // btnSalas
             // 
@@ -205,7 +221,7 @@
             btnCerrarSesion.FlatStyle = FlatStyle.Flat;
             btnCerrarSesion.ForeColor = Color.White;
             btnCerrarSesion.ImageAlign = ContentAlignment.MiddleLeft;
-            btnCerrarSesion.Location = new Point(0, 550);
+            btnCerrarSesion.Location = new Point(0, 503);
             btnCerrarSesion.Name = "btnCerrarSesion";
             btnCerrarSesion.Padding = new Padding(20, 0, 0, 0);
             btnCerrarSesion.Size = new Size(200, 45);
@@ -222,7 +238,7 @@
             pnlContenido.Dock = DockStyle.Fill;
             pnlContenido.Location = new Point(200, 0);
             pnlContenido.Name = "pnlContenido";
-            pnlContenido.Size = new Size(782, 603);
+            pnlContenido.Size = new Size(965, 556);
             pnlContenido.TabIndex = 1;
             // 
             // picInicio
@@ -232,31 +248,16 @@
             picInicio.Image = (Image)resources.GetObject("picInicio.Image");
             picInicio.Location = new Point(0, 0);
             picInicio.Name = "picInicio";
-            picInicio.Size = new Size(782, 603);
+            picInicio.Size = new Size(965, 556);
             picInicio.SizeMode = PictureBoxSizeMode.Zoom;
             picInicio.TabIndex = 0;
             picInicio.TabStop = false;
-            // 
-            // btnInicio
-            // 
-            btnInicio.FlatAppearance.BorderSize = 0;
-            btnInicio.FlatStyle = FlatStyle.Flat;
-            btnInicio.ForeColor = Color.White;
-            btnInicio.Location = new Point(0, 120);
-            btnInicio.Name = "btnInicio";
-            btnInicio.Padding = new Padding(20, 0, 0, 0);
-            btnInicio.Size = new Size(200, 45);
-            btnInicio.TabIndex = 9;
-            btnInicio.Text = "Inicio";
-            btnInicio.TextAlign = ContentAlignment.MiddleLeft;
-            btnInicio.UseVisualStyleBackColor = true;
-            btnInicio.Click += btnInicio_Click;
             // 
             // frmPrincipal
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(982, 603);
+            ClientSize = new Size(1165, 556);
             Controls.Add(pnlContenido);
             Controls.Add(pnlMenu);
             Name = "frmPrincipal";

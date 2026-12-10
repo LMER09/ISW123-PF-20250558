@@ -37,7 +37,7 @@ namespace Cine_Centro_Comercial_Negocio.Servicios
             }
 
             // Los menores no pueden comprar para peliculas de adultos
-            if (cliente == TipoCliente.Menores && (pelicula.Clasificacion == "R" || pelicula.Clasificacion == "18+"))
+            if (cliente == TipoCliente.Menores && pelicula.Clasificacion == "18+")
             {
                 throw new InvalidOperationException("Los menores no pueden comprar para esta pelicula.");
             }

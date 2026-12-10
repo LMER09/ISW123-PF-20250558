@@ -1,0 +1,268 @@
+﻿namespace Cine_Centro_Comercial
+{
+    partial class frmPeliculas
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            lblTitulo = new Label();
+            pnlFormulario = new Panel();
+            btnLimpiar = new Button();
+            btnGuardar = new Button();
+            cboClasificacion = new ComboBox();
+            lblClasificacion = new Label();
+            txtDuracion = new TextBox();
+            label1 = new Label();
+            txtTitulo = new TextBox();
+            lblTituloPelicula = new Label();
+            pnlLista = new Panel();
+            btnEliminar = new Button();
+            dgvPeliculas = new DataGridView();
+            txtBuscar = new TextBox();
+            lblBuscar = new Label();
+            btnVolver = new Button();
+            pnlFormulario.SuspendLayout();
+            pnlLista.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvPeliculas).BeginInit();
+            SuspendLayout();
+            // 
+            // lblTitulo
+            // 
+            lblTitulo.AutoSize = true;
+            lblTitulo.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitulo.Location = new Point(24, 20);
+            lblTitulo.Name = "lblTitulo";
+            lblTitulo.Size = new Size(158, 46);
+            lblTitulo.TabIndex = 0;
+            lblTitulo.Text = "Peliculas";
+            // 
+            // pnlFormulario
+            // 
+            pnlFormulario.BackColor = Color.White;
+            pnlFormulario.Controls.Add(btnLimpiar);
+            pnlFormulario.Controls.Add(btnGuardar);
+            pnlFormulario.Controls.Add(cboClasificacion);
+            pnlFormulario.Controls.Add(lblClasificacion);
+            pnlFormulario.Controls.Add(txtDuracion);
+            pnlFormulario.Controls.Add(label1);
+            pnlFormulario.Controls.Add(txtTitulo);
+            pnlFormulario.Controls.Add(lblTituloPelicula);
+            pnlFormulario.Location = new Point(24, 80);
+            pnlFormulario.Name = "pnlFormulario";
+            pnlFormulario.Size = new Size(300, 460);
+            pnlFormulario.TabIndex = 1;
+            // 
+            // btnLimpiar
+            // 
+            btnLimpiar.FlatStyle = FlatStyle.Flat;
+            btnLimpiar.Location = new Point(20, 280);
+            btnLimpiar.Name = "btnLimpiar";
+            btnLimpiar.Size = new Size(260, 36);
+            btnLimpiar.TabIndex = 7;
+            btnLimpiar.Text = "Limpiar";
+            btnLimpiar.UseVisualStyleBackColor = true;
+            btnLimpiar.Click += btnLimpiar_Click;
+            // 
+            // btnGuardar
+            // 
+            btnGuardar.BackColor = Color.FromArgb(181, 40, 30);
+            btnGuardar.FlatAppearance.BorderSize = 0;
+            btnGuardar.FlatStyle = FlatStyle.Flat;
+            btnGuardar.ForeColor = Color.White;
+            btnGuardar.Location = new Point(20, 230);
+            btnGuardar.Name = "btnGuardar";
+            btnGuardar.Size = new Size(260, 40);
+            btnGuardar.TabIndex = 6;
+            btnGuardar.Text = "Guardar pelicula";
+            btnGuardar.UseVisualStyleBackColor = false;
+            btnGuardar.Click += btnGuardar_Click;
+            // 
+            // cboClasificacion
+            // 
+            cboClasificacion.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboClasificacion.FormattingEnabled = true;
+            cboClasificacion.Items.AddRange(new object[] { "Todos", "12+", "15+", "18+" });
+            cboClasificacion.Location = new Point(20, 172);
+            cboClasificacion.Name = "cboClasificacion";
+            cboClasificacion.Size = new Size(260, 28);
+            cboClasificacion.TabIndex = 5;
+            // 
+            // lblClasificacion
+            // 
+            lblClasificacion.AutoSize = true;
+            lblClasificacion.Location = new Point(20, 150);
+            lblClasificacion.Name = "lblClasificacion";
+            lblClasificacion.Size = new Size(95, 20);
+            lblClasificacion.TabIndex = 4;
+            lblClasificacion.Text = "Clasificacion:";
+            // 
+            // txtDuracion
+            // 
+            txtDuracion.Location = new Point(20, 107);
+            txtDuracion.Name = "txtDuracion";
+            txtDuracion.Size = new Size(260, 27);
+            txtDuracion.TabIndex = 3;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(20, 85);
+            label1.Name = "label1";
+            label1.Size = new Size(139, 20);
+            label1.TabIndex = 2;
+            label1.Text = "Duracion (minutos):";
+            // 
+            // txtTitulo
+            // 
+            txtTitulo.Location = new Point(20, 42);
+            txtTitulo.Name = "txtTitulo";
+            txtTitulo.Size = new Size(260, 27);
+            txtTitulo.TabIndex = 1;
+            // 
+            // lblTituloPelicula
+            // 
+            lblTituloPelicula.AutoSize = true;
+            lblTituloPelicula.Location = new Point(20, 20);
+            lblTituloPelicula.Name = "lblTituloPelicula";
+            lblTituloPelicula.Size = new Size(50, 20);
+            lblTituloPelicula.TabIndex = 0;
+            lblTituloPelicula.Text = "Titulo:";
+            // 
+            // pnlLista
+            // 
+            pnlLista.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlLista.BackColor = Color.White;
+            pnlLista.Controls.Add(btnEliminar);
+            pnlLista.Controls.Add(dgvPeliculas);
+            pnlLista.Controls.Add(txtBuscar);
+            pnlLista.Controls.Add(lblBuscar);
+            pnlLista.Location = new Point(344, 80);
+            pnlLista.Name = "pnlLista";
+            pnlLista.Size = new Size(614, 460);
+            pnlLista.TabIndex = 2;
+            // 
+            // btnEliminar
+            // 
+            btnEliminar.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            btnEliminar.FlatStyle = FlatStyle.Flat;
+            btnEliminar.Location = new Point(16, 405);
+            btnEliminar.Name = "btnEliminar";
+            btnEliminar.Size = new Size(580, 36);
+            btnEliminar.TabIndex = 3;
+            btnEliminar.Text = "Eliminar seleccionada";
+            btnEliminar.UseVisualStyleBackColor = true;
+            btnEliminar.Click += btnEliminar_Click;
+            // 
+            // dgvPeliculas
+            // 
+            dgvPeliculas.AllowUserToAddRows = false;
+            dgvPeliculas.AllowUserToDeleteRows = false;
+            dgvPeliculas.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            dgvPeliculas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvPeliculas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvPeliculas.Location = new Point(16, 80);
+            dgvPeliculas.MultiSelect = false;
+            dgvPeliculas.Name = "dgvPeliculas";
+            dgvPeliculas.ReadOnly = true;
+            dgvPeliculas.RowHeadersVisible = false;
+            dgvPeliculas.RowHeadersWidth = 51;
+            dgvPeliculas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvPeliculas.Size = new Size(580, 310);
+            dgvPeliculas.TabIndex = 2;
+            // 
+            // txtBuscar
+            // 
+            txtBuscar.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtBuscar.Location = new Point(16, 38);
+            txtBuscar.Name = "txtBuscar";
+            txtBuscar.Size = new Size(580, 27);
+            txtBuscar.TabIndex = 1;
+            txtBuscar.TextChanged += txtBuscar_TextChanged;
+            // 
+            // lblBuscar
+            // 
+            lblBuscar.AutoSize = true;
+            lblBuscar.Location = new Point(16, 16);
+            lblBuscar.Name = "lblBuscar";
+            lblBuscar.Size = new Size(121, 20);
+            lblBuscar.TabIndex = 0;
+            lblBuscar.Text = "Buscar por titulo:";
+            // 
+            // btnVolver
+            // 
+            btnVolver.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnVolver.FlatStyle = FlatStyle.Flat;
+            btnVolver.Location = new Point(818, 28);
+            btnVolver.Name = "btnVolver";
+            btnVolver.Size = new Size(140, 36);
+            btnVolver.TabIndex = 3;
+            btnVolver.Text = "Volver al inicio";
+            btnVolver.UseVisualStyleBackColor = true;
+            btnVolver.Click += btnVolver_Click;
+            // 
+            // frmPeliculas
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(240, 241, 245);
+            ClientSize = new Size(982, 603);
+            Controls.Add(btnVolver);
+            Controls.Add(pnlLista);
+            Controls.Add(pnlFormulario);
+            Controls.Add(lblTitulo);
+            FormBorderStyle = FormBorderStyle.None;
+            Name = "frmPeliculas";
+            Text = "frmPeliculas";
+            Load += frmPeliculas_Load;
+            pnlFormulario.ResumeLayout(false);
+            pnlFormulario.PerformLayout();
+            pnlLista.ResumeLayout(false);
+            pnlLista.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvPeliculas).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        #endregion
+
+        private Label lblTitulo;
+        private Panel pnlFormulario;
+        private Label lblTituloPelicula;
+        private Panel pnlLista;
+        private ComboBox cboClasificacion;
+        private Label lblClasificacion;
+        private TextBox txtDuracion;
+        private Label label1;
+        private TextBox txtTitulo;
+        private Button btnLimpiar;
+        private Button btnGuardar;
+        private Label lblBuscar;
+        private Button btnEliminar;
+        private DataGridView dgvPeliculas;
+        private TextBox txtBuscar;
+        private Button btnVolver;
+    }
+}
