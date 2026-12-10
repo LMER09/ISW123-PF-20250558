@@ -188,3 +188,15 @@
 
 \- Commit: "Empleado: tabla, modelo, DAL y BLL"
 
+
+
+\## 2026-12-09
+
+\- Hice: el formulario de login, que valida el usuario y la clave con EmpleadoBLL y deja entrar con el rol del empleado.
+
+\- Problema: no aplica
+
+\- Como lo resolvi: no aplica
+
+\- Commit: "Pantalla de login"
+
