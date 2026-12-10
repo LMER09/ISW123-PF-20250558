@@ -190,7 +190,7 @@
 
 
 
-\## 2026-12-09
+\## 2026-12-10
 
 \- Hice: el formulario de login, que valida el usuario y la clave con EmpleadoBLL y deja entrar con el rol del empleado.
 
