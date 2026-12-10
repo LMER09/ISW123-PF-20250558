@@ -236,3 +236,15 @@
 
 \- Commit: "Pantalla de Peliculas"
 
+
+
+\## 2026-12-10
+
+\- Hice: la pantalla de Salas (guardar, actualizar, limpiar y eliminar) y el boton Actualizar en Peliculas.
+
+\- Problema: no aplica
+
+\- Como lo resolvi: no aplica
+
+\- Commit: "Pantalla de Salas y botón actualizar"
+

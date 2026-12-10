@@ -185,6 +185,7 @@
             btnSalas.Text = "Salas";
             btnSalas.TextAlign = ContentAlignment.MiddleLeft;
             btnSalas.UseVisualStyleBackColor = true;
+            btnSalas.Click += btnSalas_Click;
             // 
             // btnFunciones
             // 

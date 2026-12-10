@@ -30,11 +30,12 @@
         {
             lblTitulo = new Label();
             pnlFormulario = new Panel();
+            btnActualizar = new Button();
+            numDuracion = new NumericUpDown();
             btnLimpiar = new Button();
             btnGuardar = new Button();
             cboClasificacion = new ComboBox();
             lblClasificacion = new Label();
-            txtDuracion = new TextBox();
             label1 = new Label();
             txtTitulo = new TextBox();
             lblTituloPelicula = new Label();
@@ -45,6 +46,7 @@
             lblBuscar = new Label();
             btnVolver = new Button();
             pnlFormulario.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numDuracion).BeginInit();
             pnlLista.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvPeliculas).BeginInit();
             SuspendLayout();
@@ -62,11 +64,12 @@
             // pnlFormulario
             // 
             pnlFormulario.BackColor = Color.White;
+            pnlFormulario.Controls.Add(btnActualizar);
+            pnlFormulario.Controls.Add(numDuracion);
             pnlFormulario.Controls.Add(btnLimpiar);
             pnlFormulario.Controls.Add(btnGuardar);
             pnlFormulario.Controls.Add(cboClasificacion);
             pnlFormulario.Controls.Add(lblClasificacion);
-            pnlFormulario.Controls.Add(txtDuracion);
             pnlFormulario.Controls.Add(label1);
             pnlFormulario.Controls.Add(txtTitulo);
             pnlFormulario.Controls.Add(lblTituloPelicula);
@@ -75,10 +78,34 @@
             pnlFormulario.Size = new Size(300, 460);
             pnlFormulario.TabIndex = 1;
             // 
+            // btnActualizar
+            // 
+            btnActualizar.BackColor = Color.FromArgb(27, 31, 59);
+            btnActualizar.FlatAppearance.BorderSize = 0;
+            btnActualizar.FlatStyle = FlatStyle.Flat;
+            btnActualizar.ForeColor = Color.White;
+            btnActualizar.Location = new Point(20, 280);
+            btnActualizar.Name = "btnActualizar";
+            btnActualizar.Size = new Size(260, 40);
+            btnActualizar.TabIndex = 9;
+            btnActualizar.Text = "Actualizar pelicula";
+            btnActualizar.UseVisualStyleBackColor = false;
+            btnActualizar.Click += btnActualizar_Click;
+            // 
+            // numDuracion
+            // 
+            numDuracion.Location = new Point(20, 107);
+            numDuracion.Maximum = new decimal(new int[] { 300, 0, 0, 0 });
+            numDuracion.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numDuracion.Name = "numDuracion";
+            numDuracion.Size = new Size(260, 27);
+            numDuracion.TabIndex = 8;
+            numDuracion.Value = new decimal(new int[] { 90, 0, 0, 0 });
+            // 
             // btnLimpiar
             // 
             btnLimpiar.FlatStyle = FlatStyle.Flat;
-            btnLimpiar.Location = new Point(20, 280);
+            btnLimpiar.Location = new Point(20, 330);
             btnLimpiar.Name = "btnLimpiar";
             btnLimpiar.Size = new Size(260, 36);
             btnLimpiar.TabIndex = 7;
@@ -118,13 +145,6 @@
             lblClasificacion.Size = new Size(95, 20);
             lblClasificacion.TabIndex = 4;
             lblClasificacion.Text = "Clasificacion:";
-            // 
-            // txtDuracion
-            // 
-            txtDuracion.Location = new Point(20, 107);
-            txtDuracion.Name = "txtDuracion";
-            txtDuracion.Size = new Size(260, 27);
-            txtDuracion.TabIndex = 3;
             // 
             // label1
             // 
@@ -192,6 +212,7 @@
             dgvPeliculas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvPeliculas.Size = new Size(580, 310);
             dgvPeliculas.TabIndex = 2;
+            dgvPeliculas.CellClick += dgvPeliculas_CellClick;
             // 
             // txtBuscar
             // 
@@ -239,6 +260,7 @@
             Load += frmPeliculas_Load;
             pnlFormulario.ResumeLayout(false);
             pnlFormulario.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numDuracion).EndInit();
             pnlLista.ResumeLayout(false);
             pnlLista.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvPeliculas).EndInit();
@@ -254,7 +276,6 @@
         private Panel pnlLista;
         private ComboBox cboClasificacion;
         private Label lblClasificacion;
-        private TextBox txtDuracion;
         private Label label1;
         private TextBox txtTitulo;
         private Button btnLimpiar;
@@ -264,5 +285,7 @@
         private DataGridView dgvPeliculas;
         private TextBox txtBuscar;
         private Button btnVolver;
+        private NumericUpDown numDuracion;
+        private Button btnActualizar;
     }
 }
