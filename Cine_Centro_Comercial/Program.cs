@@ -1,3 +1,6 @@
+using Cine_Centro_Comercial_Datos.Modelos;
+using Cine_Centro_Comercial_Presentacion;
+
 namespace Cine_Centro_Comercial
 {
     internal static class Program
@@ -8,9 +11,16 @@ namespace Cine_Centro_Comercial
             ApplicationConfiguration.Initialize();
 
             frmLogin login = new frmLogin();
+            Empleado? empleado = null;
+
             if (login.ShowDialog() == DialogResult.OK)
             {
-                MessageBox.Show("Entraste correctamente");
+                empleado = login.EmpleadoActual;
+            }
+
+            if (empleado != null)
+            {
+                Application.Run(new frmPrincipal(empleado));
             }
         }
     }

@@ -200,3 +200,15 @@
 
 \- Commit: "Pantalla de login"
 
+
+
+\## 2026-12-10
+
+\- Hice: la ventana principal con el menu lateral, el logo, el usuario y el rol, y los botones segun el rol.
+
+\- Problema: no aplica
+
+\- Como lo resolvi: no aplica
+
+\- Commit: "Ventana principal con menu lateral y roles"
+
