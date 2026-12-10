@@ -176,3 +176,15 @@
 
 \- Commit: "Filtro con lambda y exportacion async en ReporteBoletos"
 
+
+
+\## 2026-12-09
+
+\- Hice: la tabla Empleado con su enum de roles, la clase, el DAL y el BLL con inicio de sesion.
+
+\- Problema: no aplica
+
+\- Como lo resolvi: no aplica
+
+\- Commit: "Empleado: tabla, modelo, DAL y BLL"
+

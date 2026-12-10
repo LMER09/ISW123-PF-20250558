@@ -75,3 +75,21 @@ CREATE TABLE Boleto (
  CONSTRAINT FK_Boleto_Asiento FOREIGN KEY (AsientoId) REFERENCES Asiento(Id)
 );
 GO
+--TABLA EMPLEADO (Rol: 1 Cajero, 2 Administrador) ---
+CREATE TABLE Empleado (
+ Id      INT IDENTITY(1,1) NOT NULL,
+ Nombre  NVARCHAR(100)     NOT NULL,
+ Usuario NVARCHAR(30)      NOT NULL,
+ Clave   NVARCHAR(50)      NOT NULL,
+ Rol     INT               NOT NULL,
+ CONSTRAINT PK_Empleado PRIMARY KEY (Id),
+ CONSTRAINT UQ_Empleado_Usuario UNIQUE (Usuario),
+ CONSTRAINT CK_Empleado_Rol CHECK (Rol IN (1, 2))
+);
+GO
+
+--Primer administrador, para poder entrar al sistema la primera vez
+INSERT INTO Empleado (Nombre, Usuario, Clave, Rol)
+VALUES (N'Administrador', N'admin', N'admin123', 2);
+GO
+SELECT * FROM Empleado;

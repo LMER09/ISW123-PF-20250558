@@ -5,9 +5,9 @@
     {
         public bool EsExitoso { get; set; }
         public string Mensaje { get; set; }
-        public T Dato { get; set; }
+        public T? Dato { get; set; }
 
-        public Resultado(bool esExitoso, string mensaje, T dato)
+        public Resultado(bool esExitoso, string mensaje, T? dato)
         {
             this.EsExitoso = esExitoso;
             this.Mensaje = mensaje;
