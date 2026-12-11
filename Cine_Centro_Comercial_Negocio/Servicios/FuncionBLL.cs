@@ -119,13 +119,26 @@ namespace Cine_Centro_Comercial_Negocio.Servicios
         // Devuelve las funciones que todavia no han empezado
         public List<FuncionLista> ObtenerDisponibles()
         {
-            List<FuncionLista> disponibles = new List<FuncionLista>();
-
-            foreach (FuncionLista f in ObtenerLista(""))
+            // Requisito: se arma una Cartelera con las funciones que no han empezado
+            Cartelera cartelera = new Cartelera();
+            foreach (Funcion f in dal.ObtenerTodos())
             {
                 if (f.FechaHora > DateTime.Now)
                 {
-                    disponibles.Add(f);
+                    cartelera.Agregar(f);
+                }
+            }
+
+            // Se recorre la Cartelera con foreach (IEnumerable)
+            List<FuncionLista> disponibles = new List<FuncionLista>();
+            foreach (FuncionLista fl in ObtenerLista(""))
+            {
+                foreach (Funcion f in cartelera)
+                {
+                    if (f.Id == fl.Id)
+                    {
+                        disponibles.Add(fl);
+                    }
                 }
             }
 

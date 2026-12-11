@@ -269,7 +269,6 @@
 - Commit: "Pantalla de Venta de boletos"
 
 ## 2026-12-10
-
 - Hice: la pantalla de Boletos vendidos con filtro por cliente, anular boleto y exportar el reporte con barra de progreso y cancelar.
 
 - Problema: no podia probar el boton Cancelar porque el reporte terminaba muy rapido.
@@ -279,7 +278,6 @@
 - Commit: "Pantalla Boletos vendidos con reporte"
 
 ## 2026-12-10
-
 - Hice la pantalla de Empleados, ordene los boletos con Sort usando CompareTo, puse los comentarios de los requisitos en el codigo y quite los avisos de nulos.
 
 - Problema: salian 19 avisos de nulos en varias pantallas.
@@ -287,13 +285,3 @@
 - Como lo resolvi: use Buscar y Reemplazar para cambiar .Value.ToString() por .Value + "" y puse ! y ? donde hacia falta en frmVenta.
 
 - Commit: "Pantalla de Empleados y comentarios de requisitos"
-
-## 2026-12-10
-
-- Hice: renombre las carpetas de los proyectos a Cine_Centro_Comercial_Presentacion, Cine_Centro_Comercial_Datos y Cine_Centro_Comercial_Negocio, y agregue el README con las reglas, la estructura y donde esta cada requisito.
-
-- Problema: despues de renombrar, Visual Studio tenia archivos abiertos con la ruta vieja y salia error.
-
-- Como lo resolvi: corregi las rutas en el .slnx y en los .csproj, cerre las pestañas viejas y volvi a abrir los archivos.
-
-- Commit: "Renombre de carpetas de los proyectos y README"
