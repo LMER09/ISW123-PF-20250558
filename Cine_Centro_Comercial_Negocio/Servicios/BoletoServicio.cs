@@ -10,7 +10,7 @@ namespace Cine_Centro_Comercial_Negocio.Servicios
         private AsientoDAL asientoDAL = new AsientoDAL();
         private CalculadoraDePrecio calculadora = new CalculadoraDePrecio();
 
-        // // Requisito: evento propio con EventHandler<T>
+        // Requisito: evento propio con EventHandler<T>
         // se dispara cuando se vende el ultimo asiento de una funcion
         public event EventHandler<Funcion>? FuncionAgotada;
 

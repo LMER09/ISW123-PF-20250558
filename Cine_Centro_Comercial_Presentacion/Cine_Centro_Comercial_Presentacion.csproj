@@ -9,8 +9,8 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\Cine_Datos\Cine_Centro_Comercial_Datos.csproj" />
-		<ProjectReference Include="..\Cine_Negocio\Cine_Centro_Comercial_Negocio.csproj" />
+		<ProjectReference Include="..\Cine_Centro_Comercial_Datos\Cine_Centro_Comercial_Datos.csproj" />
+                <ProjectReference Include="..\Cine_Centro_Comercial_Negocio\Cine_Centro_Comercial_Negocio.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

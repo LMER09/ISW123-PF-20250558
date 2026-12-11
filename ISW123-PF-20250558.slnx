@@ -2,7 +2,7 @@
   <Folder Name="/Solution Items/">
     <File Path="BITACORA.md" />
   </Folder>
-  <Project Path="Cine_Centro_Comercial/Cine_Centro_Comercial_Presentacion.csproj" />
-  <Project Path="Cine_Datos/Cine_Centro_Comercial_Datos.csproj" />
-  <Project Path="Cine_Negocio/Cine_Centro_Comercial_Negocio.csproj" />
+    <Project Path="Cine_Centro_Comercial_Presentacion/Cine_Centro_Comercial_Presentacion.csproj" />
+  <Project Path="Cine_Centro_Comercial_Datos/Cine_Centro_Comercial_Datos.csproj" />
+  <Project Path="Cine_Centro_Comercial_Negocio/Cine_Centro_Comercial_Negocio.csproj" />
 </Solution>

@@ -96,7 +96,7 @@
             pnlFuncion.Controls.Add(lblFuncion);
             pnlFuncion.Location = new Point(24, 80);
             pnlFuncion.Name = "pnlFuncion";
-            pnlFuncion.Size = new Size(300, 170);
+            pnlFuncion.Size = new Size(300, 195);
             pnlFuncion.TabIndex = 2;
             // 
             // flpCartelera
@@ -105,7 +105,7 @@
             flpCartelera.FlowDirection = FlowDirection.TopDown;
             flpCartelera.Location = new Point(12, 44);
             flpCartelera.Name = "flpCartelera";
-            flpCartelera.Size = new Size(276, 116);
+            flpCartelera.Size = new Size(276, 139);
             flpCartelera.TabIndex = 1;
             flpCartelera.WrapContents = false;
             // 
@@ -129,14 +129,14 @@
             pnlClientes.Controls.Add(numAdultos);
             pnlClientes.Controls.Add(lblAdultos);
             pnlClientes.Controls.Add(lblCantidad);
-            pnlClientes.Location = new Point(24, 264);
+            pnlClientes.Location = new Point(24, 281);
             pnlClientes.Name = "pnlClientes";
-            pnlClientes.Size = new Size(300, 186);
+            pnlClientes.Size = new Size(300, 169);
             pnlClientes.TabIndex = 3;
             // 
             // numTercera
             // 
-            numTercera.Location = new Point(200, 150);
+            numTercera.Location = new Point(200, 121);
             numTercera.Name = "numTercera";
             numTercera.Size = new Size(80, 27);
             numTercera.TabIndex = 6;
@@ -145,7 +145,7 @@
             // lblTercera
             // 
             lblTercera.AutoSize = true;
-            lblTercera.Location = new Point(20, 153);
+            lblTercera.Location = new Point(20, 128);
             lblTercera.Name = "lblTercera";
             lblTercera.Size = new Size(172, 20);
             lblTercera.TabIndex = 5;
@@ -153,7 +153,7 @@
             // 
             // numMenores
             // 
-            numMenores.Location = new Point(200, 60);
+            numMenores.Location = new Point(200, 55);
             numMenores.Name = "numMenores";
             numMenores.Size = new Size(80, 27);
             numMenores.TabIndex = 4;
@@ -162,7 +162,7 @@
             // lblMenores
             // 
             lblMenores.AutoSize = true;
-            lblMenores.Location = new Point(20, 63);
+            lblMenores.Location = new Point(20, 62);
             lblMenores.Name = "lblMenores";
             lblMenores.Size = new Size(154, 20);
             lblMenores.TabIndex = 3;
@@ -170,7 +170,7 @@
             // 
             // numAdultos
             // 
-            numAdultos.Location = new Point(200, 105);
+            numAdultos.Location = new Point(200, 88);
             numAdultos.Name = "numAdultos";
             numAdultos.Size = new Size(80, 27);
             numAdultos.TabIndex = 2;
@@ -179,7 +179,7 @@
             // lblAdultos
             // 
             lblAdultos.AutoSize = true;
-            lblAdultos.Location = new Point(20, 108);
+            lblAdultos.Location = new Point(20, 95);
             lblAdultos.Name = "lblAdultos";
             lblAdultos.Size = new Size(119, 20);
             lblAdultos.TabIndex = 1;
@@ -188,7 +188,7 @@
             // lblCantidad
             // 
             lblCantidad.AutoSize = true;
-            lblCantidad.Location = new Point(20, 16);
+            lblCantidad.Location = new Point(20, 22);
             lblCantidad.Name = "lblCantidad";
             lblCantidad.Size = new Size(117, 20);
             lblCantidad.TabIndex = 0;
@@ -314,7 +314,7 @@
             pnlResumen.Controls.Add(lblResFuncion);
             pnlResumen.Location = new Point(24, 462);
             pnlResumen.Name = "pnlResumen";
-            pnlResumen.Size = new Size(952, 80);
+            pnlResumen.Size = new Size(934, 80);
             pnlResumen.TabIndex = 5;
             // 
             // btnVender
@@ -325,7 +325,7 @@
             btnVender.FlatStyle = FlatStyle.Flat;
             btnVender.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnVender.ForeColor = Color.White;
-            btnVender.Location = new Point(760, 18);
+            btnVender.Location = new Point(742, 18);
             btnVender.Name = "btnVender";
             btnVender.Size = new Size(150, 44);
             btnVender.TabIndex = 5;
@@ -338,7 +338,7 @@
             lblTotal.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblTotal.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTotal.ImageAlign = ContentAlignment.MiddleRight;
-            lblTotal.Location = new Point(540, 28);
+            lblTotal.Location = new Point(522, 28);
             lblTotal.Name = "lblTotal";
             lblTotal.Size = new Size(200, 40);
             lblTotal.TabIndex = 4;
@@ -348,7 +348,7 @@
             // lblTotalTexto
             // 
             lblTotalTexto.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblTotalTexto.Location = new Point(540, 8);
+            lblTotalTexto.Location = new Point(522, 8);
             lblTotalTexto.Name = "lblTotalTexto";
             lblTotalTexto.Size = new Size(200, 20);
             lblTotalTexto.TabIndex = 3;
@@ -386,7 +386,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(240, 241, 245);
+            BackColor = Color.WhiteSmoke;
             ClientSize = new Size(982, 603);
             Controls.Add(pnlResumen);
             Controls.Add(pnlAsientos);

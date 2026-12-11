@@ -2,7 +2,7 @@
 
 namespace Cine_Centro_Comercial_Datos.Modelos
 {
-    // // Requisito: IComparable ordena por fecha de venta
+    // Requisito: IComparable ordena por fecha de venta
     public class Boleto : IComparable<Boleto>
     {
         [ColumnaAtributo("Boleto")]
