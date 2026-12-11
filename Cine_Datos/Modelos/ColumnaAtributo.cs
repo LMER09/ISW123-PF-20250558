@@ -2,7 +2,8 @@
 
 namespace Cine_Centro_Comercial_Datos.Modelos
 {
-    // Atributo propio: marca una propiedad para que salga en el reporte
+    // Requisito: atributo propio.
+    // Marca una propiedad para que salga en el reporte
     public class ColumnaAtributo : Attribute
     {
         public string Titulo {  get; set; }

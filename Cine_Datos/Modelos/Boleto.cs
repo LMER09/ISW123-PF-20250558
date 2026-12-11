@@ -2,8 +2,7 @@
 
 namespace Cine_Centro_Comercial_Datos.Modelos
 {
-    // IComparable ordena por fecha de venta;
-    // IDescuento da el descuento del cliente.
+    // // Requisito: IComparable ordena por fecha de venta
     public class Boleto : IComparable<Boleto>
     {
         [ColumnaAtributo("Boleto")]
@@ -37,9 +36,13 @@ namespace Cine_Centro_Comercial_Datos.Modelos
             this.FechaVenta = DateTime.Now;
         }
         // Compara este boleto con otro por la fecha de venta
-        public int CompareTo (Boleto? otroBoleto)
+        public int CompareTo(Boleto? otroBoleto)
         {
-         return FechaVenta.CompareTo(otroBoleto.FechaVenta);
+            if (otroBoleto == null)
+            {
+                return 1;
+            }
+            return FechaVenta.CompareTo(otroBoleto.FechaVenta);
         }
     }
 }

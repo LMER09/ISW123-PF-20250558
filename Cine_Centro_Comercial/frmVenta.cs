@@ -15,6 +15,7 @@ namespace Cine_Centro_Comercial
         private PeliculaBLL peliculabll = new PeliculaBLL();
         private HistorialAgotadas historial = new HistorialAgotadas();
         private AvisoAgotadas aviso = new AvisoAgotadas();
+
         public frmVenta()
         {
             InitializeComponent();
@@ -22,7 +23,7 @@ namespace Cine_Centro_Comercial
 
         private void btnVolver_Click(object sender, EventArgs e)
         {
-            ((frmPrincipal)ParentForm).MostrarInicio();
+            ((frmPrincipal)ParentForm!).MostrarInicio();
         }
 
         private void frmVenta_Load(object sender, EventArgs e)
@@ -31,6 +32,8 @@ namespace Cine_Centro_Comercial
             aviso.Suscribir(boletoservicio);
             CargarCartelera();
         }
+
+        // ---------- Cartelera ----------
         // Crea una tarjeta por cada funcion disponible
         private void CargarCartelera()
         {
@@ -53,10 +56,10 @@ namespace Cine_Centro_Comercial
         }
 
         // Al tocar una tarjeta se elige esa funcion
-        private void Tarjeta_Click(object sender, EventArgs e)
+        private void Tarjeta_Click(object? sender, EventArgs e)
         {
-            Button tarjeta = (Button)sender;
-            funcionElegida = (FuncionLista)tarjeta.Tag;
+            Button tarjeta = (Button)sender!;
+            funcionElegida = (FuncionLista)tarjeta.Tag!;
 
             foreach (Button b in flpCartelera.Controls)
             {
@@ -69,9 +72,16 @@ namespace Cine_Centro_Comercial
             CargarAsientos();
             ActualizarResumen();
         }
+
+        // ---------- Asientos ----------
         // Dibuja un boton por cada asiento de la sala
         private void CargarAsientos()
         {
+            if (funcionElegida == null)
+            {
+                return;
+            }
+
             pnlMapa.Controls.Clear();
 
             List<Asiento> asientos = asientobll.ObtenerMapa(funcionElegida.Id, funcionElegida.SalaId);
@@ -103,10 +113,10 @@ namespace Cine_Centro_Comercial
         }
 
         // Al tocar un asiento libre se elige o se quita
-        private void Asiento_Click(object sender, EventArgs e)
+        private void Asiento_Click(object? sender, EventArgs e)
         {
-            Button boton = (Button)sender;
-            Asiento a = (Asiento)boton.Tag;
+            Button boton = (Button)sender!;
+            Asiento a = (Asiento)boton.Tag!;
 
             if (asientosElegidos.Contains(a))
             {
@@ -122,6 +132,8 @@ namespace Cine_Centro_Comercial
             }
             ActualizarResumen();
         }
+
+        // ---------- Clientes y resumen ----------
         // Arma la lista de clientes segun las cantidades elegidas
         private List<TipoCliente> ObtenerClientes()
         {
@@ -191,6 +203,7 @@ namespace Cine_Centro_Comercial
             ActualizarResumen();
         }
 
+        // ---------- Venta ----------
         private void btnVender_Click(object sender, EventArgs e)
         {
             if (funcionElegida == null)
@@ -245,7 +258,7 @@ namespace Cine_Centro_Comercial
                     total += b.Precio;
                 }
                 MessageBox.Show("Venta realizada: " + boletos.Count + " boletos. Total: RD$" + total.ToString("N2"));
-                
+
                 if (aviso.UltimoAviso != "")
                 {
                     MessageBox.Show(aviso.UltimoAviso);
@@ -259,6 +272,7 @@ namespace Cine_Centro_Comercial
                 CargarAsientos();
                 ActualizarResumen();
             }
+            // Requisito: catch especifico de la excepcion propia
             catch (AsientoOcupadoException ex)
             {
                 MessageBox.Show(ex.Message);

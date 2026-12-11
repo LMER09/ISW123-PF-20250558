@@ -65,7 +65,6 @@ namespace Cine_Centro_Comercial
             AbrirPantalla(new frmPeliculas(), btnPeliculas);
         }
 
-        // Sale del programa
         private void btnCerrarSesion_Click(object sender, EventArgs e)
         {
             Close();
@@ -89,6 +88,11 @@ namespace Cine_Centro_Comercial
         private void btnBoletos_Click(object sender, EventArgs e)
         {
             AbrirPantalla(new frmBoletos(), btnBoletos);
+        }
+
+        private void btnEmpleados_Click(object sender, EventArgs e)
+        {
+            AbrirPantalla(new frmEmpleados(), btnEmpleados);
         }
     }
 }

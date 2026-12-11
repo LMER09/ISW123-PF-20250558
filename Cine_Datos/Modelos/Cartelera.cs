@@ -2,7 +2,7 @@
 
 namespace Cine_Centro_Comercial_Datos.Modelos
 {
-    // Coleccion de funciones; IEnumerable permite recorrerla con foreach
+    // Requisito: IEnumerable permite recorrer las funciones con foreach
     public class Cartelera : IEnumerable<Funcion>
     {
         private List<Funcion> funciones = new List<Funcion>();

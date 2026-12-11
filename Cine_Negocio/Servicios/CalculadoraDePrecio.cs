@@ -21,6 +21,7 @@ namespace Cine_Centro_Comercial_Negocio.Servicios
         // Menores y tercera edad tienen 30%
         public decimal PorcentajeDescuento(TipoCliente tipo)
         {
+            // Requisito: switch expression con patrones
             decimal porcentaje = tipo switch
             {
                 TipoCliente.Menores or TipoCliente.TerceraEdad => 0.30m,

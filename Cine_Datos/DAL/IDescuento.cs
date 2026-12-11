@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 
 namespace Cine_Centro_Comercial_Datos.DAL
 {
+    // Requisito: interfaz propia.
     // Contracto para recibir un descuento
     public interface IDescuento
     {

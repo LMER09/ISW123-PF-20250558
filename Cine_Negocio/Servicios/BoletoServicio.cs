@@ -10,10 +10,10 @@ namespace Cine_Centro_Comercial_Negocio.Servicios
         private AsientoDAL asientoDAL = new AsientoDAL();
         private CalculadoraDePrecio calculadora = new CalculadoraDePrecio();
 
-        // Evento propio: se dispara cuando se vende el ultimo asiento de una funcion
+        // // Requisito: evento propio con EventHandler<T>
+        // se dispara cuando se vende el ultimo asiento de una funcion
         public event EventHandler<Funcion>? FuncionAgotada;
 
-        // Agotada si todos los asientos de la sala estan vendidos
         public bool EstaAgotada(Funcion funcion)
         {
             List<Asiento> asientos = asientoDAL.ObtenerPorSala(funcion.SalaId);
@@ -41,18 +41,14 @@ namespace Cine_Centro_Comercial_Negocio.Servicios
         // Vende uno o varios boletos de una misma compra
         public List<Boleto> VenderBoletos(Funcion funcion, Pelicula pelicula, TipoSala tipoSala, List<int> asientosIds, List<TipoCliente> clientes)
         {
-            // Debe elegir al menos un asiento
             if (asientosIds.Count == 0)
             {
                 throw new ArgumentException("Debe elegir al menos un asiento.");
             }
-            // Debe haber un tipo de cliente por cada asiento
             if (clientes.Count != asientosIds.Count)
             {
                 throw new ArgumentException("La cantidad de clientes debe ser igual a la de asientos.");
             }
-
-            // No se vende si la funcion esta agotada
             if (EstaAgotada(funcion))
             {
                 throw new InvalidOperationException("La funcion esta agotada.");

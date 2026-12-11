@@ -11,25 +11,27 @@ namespace Cine_Centro_Comercial
         private ReporteBoletos reporte = new ReporteBoletos();
         private List<Boleto> boletosMostrados = new List<Boleto>();
         private CancellationTokenSource? cancelar = null;
+
         public frmBoletos()
         {
             InitializeComponent();
         }
-
-        private void btnVolver_Click(object sender, EventArgs e)
-        {
-            ((frmPrincipal)ParentForm).MostrarInicio();
-        }
-
         private void frmBoletos_Load(object sender, EventArgs e)
         {
             cboFiltro.SelectedIndex = 0;
         }
 
+        private void btnVolver_Click(object sender, EventArgs e)
+        {
+            ((frmPrincipal)ParentForm!).MostrarInicio();
+        }
+
+        // ---------- Filtro y tabla ----------
         private void cboFiltro_SelectedIndexChanged(object sender, EventArgs e)
         {
             CargarBoletos();
         }
+
         // Muestra los boletos segun el filtro elegido
         private void CargarBoletos()
         {
@@ -38,6 +40,7 @@ namespace Cine_Centro_Comercial
 
             if (cboFiltro.Text != "Todos")
             {
+                // Convierte el texto del combo al tipo de cliente
                 TipoCliente tipo = TipoCliente.Adulto;
                 if (cboFiltro.Text == "Menores")
                 {
@@ -48,16 +51,21 @@ namespace Cine_Centro_Comercial
                     tipo = TipoCliente.TerceraEdad;
                 }
 
+                // Requisito: lambda para filtrar
                 filtrados = reporte.Filtrar(todos, b => b.TipoCliente == tipo);
             }
 
+            // Ordena por fecha usando IComparable de Boleto
+            filtrados.Sort();
             boletosMostrados = filtrados;
+
             dgvBoletos.DataSource = boletobll.ObtenerLista(filtrados);
             dgvBoletos.Columns["Id"].Visible = false;
             dgvBoletos.Columns["Precio"].DefaultCellStyle.Format = "N2";
             dgvBoletos.Columns["Fecha"].DefaultCellStyle.Format = "dd/MM/yyyy hh:mm tt";
         }
 
+        // ---------- Anular ----------
         private void btnAnular_Click(object sender, EventArgs e)
         {
             if (dgvBoletos.CurrentRow == null)
@@ -65,7 +73,7 @@ namespace Cine_Centro_Comercial
                 MessageBox.Show("Seleccione un boleto.");
                 return;
             }
-            int id = int.Parse(dgvBoletos.CurrentRow.Cells["Id"].Value.ToString());
+            int id = int.Parse(dgvBoletos.CurrentRow.Cells["Id"].Value + "");
 
             DialogResult respuesta = MessageBox.Show("Esta seguro de anular este boleto?", "Confirmar", MessageBoxButtons.YesNo);
             if (respuesta == DialogResult.Yes)
@@ -75,6 +83,8 @@ namespace Cine_Centro_Comercial
             }
         }
 
+        // ---------- Exportar reporte ----------
+        // Requisito: async/await con progreso y cancelacion
         private async void btnExportar_Click(object sender, EventArgs e)
         {
             if (boletosMostrados.Count == 0)
@@ -83,6 +93,7 @@ namespace Cine_Centro_Comercial
                 return;
             }
 
+            // Pide donde guardar el archivo
             SaveFileDialog guardar = new SaveFileDialog();
             guardar.Filter = "Archivo de texto (*.txt)|*.txt";
             guardar.FileName = "ReporteBoletos.txt";
@@ -105,6 +116,7 @@ namespace Cine_Centro_Comercial
             }
             catch (OperationCanceledException)
             {
+                // Si cancela, borra el archivo a medias
                 MessageBox.Show("Exportacion cancelada.");
                 if (File.Exists(guardar.FileName))
                 {
@@ -119,6 +131,7 @@ namespace Cine_Centro_Comercial
             btnExportar.Enabled = true;
             btnCancelar.Enabled = false;
         }
+        // Cancela la exportacion en curso
         private void btnCancelar_Click(object sender, EventArgs e)
         {
             if (cancelar != null)

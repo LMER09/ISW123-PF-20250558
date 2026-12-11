@@ -1,6 +1,6 @@
 ﻿namespace Cine_Centro_Comercial_Negocio.Utilidades
 {
-    // Clase generica: T es el tipo del dato que se devuelve
+    // Requisito: clase generica, T es el tipo del dato que se devuelve
     public class Resultado<T>
     {
         public bool EsExitoso { get; set; }

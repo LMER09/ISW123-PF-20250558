@@ -277,3 +277,11 @@
 
 - Commit: "Pantalla Boletos vendidos con reporte"
 
+## 2026-12-10
+- Hice la pantalla de Empleados, ordene los boletos con Sort usando CompareTo, puse los comentarios de los requisitos en el codigo y quite los avisos de nulos.
+
+- Problema: salian 19 avisos de nulos en varias pantallas.
+
+- Como lo resolvi: use Buscar y Reemplazar para cambiar .Value.ToString() por .Value + "" y puse ! y ? donde hacia falta en frmVenta.
+
+- Commit: "Pantalla de Empleados y comentarios de requisitos"

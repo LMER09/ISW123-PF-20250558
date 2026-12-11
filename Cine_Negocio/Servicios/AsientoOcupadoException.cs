@@ -2,7 +2,7 @@
 
 namespace Cine_Centro_Comercial_Negocio.Servicios
 {
-    // Excepcion propia: el asiento ya esta vendido
+    // Requisito: Excepcion propia, el asiento ya esta vendido
     public class AsientoOcupadoException : Exception
     {
         public int AsientoId { get; set; }

@@ -74,7 +74,7 @@ namespace Cine_Centro_Comercial_Negocio.Servicios
                 if (s.AsientosPorFila <= 0)
                     return "ERROR: Los asientos por fila deben ser mayor que 0.";
 
-                // Los asientos ya estan creados: no se puede cambiar el tamano
+                // Los asientos ya estan creados no se le puede cambiar el tamano
                 foreach (Sala sala in dal.ObtenerTodos())
                 {
                     if (sala.Id == s.Id)

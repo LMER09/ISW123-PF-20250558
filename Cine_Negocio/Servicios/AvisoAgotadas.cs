@@ -2,7 +2,7 @@
 
 namespace Cine_Centro_Comercial_Negocio.Servicios
 {
-    // Suscriptor 2: guarda el ultimo aviso para mostrarlo en pantalla
+    // Requisito: suscriptor 2 del evento. Guarda el ultimo aviso para mostrarlo en pantalla
     public class AvisoAgotadas
     {
         public string UltimoAviso { get; set; } = "";

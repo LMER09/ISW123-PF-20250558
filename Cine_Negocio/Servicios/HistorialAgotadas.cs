@@ -2,7 +2,7 @@
 
 namespace Cine_Centro_Comercial_Negocio.Servicios
 {
-    // Suscriptor 1: guarda un historial de las funciones agotadas
+    // Requisito: suscriptor 1 del evento. Guarda un historial de las funciones agotadas
     public class HistorialAgotadas
     {
         public List<string> Registros { get; set; } = new List<string>();

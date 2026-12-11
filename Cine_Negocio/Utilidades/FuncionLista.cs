@@ -2,7 +2,7 @@
 
 namespace Cine_Centro_Comercial_Negocio.Utilidades
 {
-    // Una funcion con los nombres, para mostrar en la tabla
+    // Una funcion con los nombres para mostrar en la tabla
     public class FuncionLista
     {
         public int Id { get; set; }

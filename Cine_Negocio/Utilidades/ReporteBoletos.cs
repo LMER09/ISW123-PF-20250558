@@ -6,13 +6,13 @@ using Cine_Centro_Comercial_Datos.Modelos;
 
 namespace Cine_Centro_Comercial_Negocio.Utilidades
 {
-    // Arma el reporte de boletos leyendo los atributos con reflection
+    // Requisito: lectura del atributo con reflection
     public class ReporteBoletos
     {
         // Busca las propiedades de Boleto que tienen [ColumnaAtributo]
         public List<PropertyInfo> ObtenerColumnas()
         {
-            // Lista donde se guardan las propiedades que van al reporte
+            // Se guardan las propiedades que van al reporte
             List<PropertyInfo> columnas = new List<PropertyInfo>();
 
             // Pide todas las propiedades de la clase Boleto
@@ -45,10 +45,10 @@ namespace Cine_Centro_Comercial_Negocio.Utilidades
             {
                 return propiedad.Name;
             }
-
             return atributo.Titulo;
         }
-        // Arma el texto del reporte
+
+        // Requisito: reporte con StringBuilder y formato es-DO
         public string GenerarTexto(List<Boleto> boletos)
         {
             StringBuilder sb = new StringBuilder();
@@ -81,13 +81,12 @@ namespace Cine_Centro_Comercial_Negocio.Utilidades
                     {
                         texto = fecha.ToString("g", new CultureInfo("es-DO"));
                     }
-
                     sb.Append(texto + "\t");
                 }
                 sb.AppendLine();
             }
 
-
+            // Requisito: Dictionary recorrido con foreach
             // Total vendido por tipo de cliente
             Dictionary<TipoCliente, decimal> totales = new Dictionary<TipoCliente, decimal>();
 
@@ -100,7 +99,6 @@ namespace Cine_Centro_Comercial_Negocio.Utilidades
 
                 totales[boleto.TipoCliente] += boleto.Precio;
             }
-
             sb.AppendLine();
             sb.AppendLine("TOTAL POR TIPO DE CLIENTE");
 
@@ -111,11 +109,12 @@ namespace Cine_Centro_Comercial_Negocio.Utilidades
 
             return sb.ToString();
         }
+
+        // Requisito: delegado Func para filtrar
         // Devuelve solo los boletos que cumplen la condicion que se le pase
         public List<Boleto> Filtrar(List<Boleto> boletos, Func<Boleto, bool> condicion)
         {
             List<Boleto> filtrados = new List<Boleto>();
-
             foreach (Boleto boleto in boletos)
             {
                 if (condicion(boleto))
@@ -123,10 +122,10 @@ namespace Cine_Centro_Comercial_Negocio.Utilidades
                     filtrados.Add(boleto);
                 }
             }
-
             return filtrados;
         }
-        // Guarda el reporte en un archivo, con progreso y opcion de cancelar
+
+        // Requisito: async/await con progreso y cancelacion
         public async Task ExportarAsync(List<Boleto> boletos, string ruta, IProgress<int> progreso, CancellationToken cancelacion)
         {
             // Se arma el reporte y se separa en lineas

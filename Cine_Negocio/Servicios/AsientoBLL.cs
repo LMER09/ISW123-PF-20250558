@@ -84,7 +84,6 @@ namespace Cine_Centro_Comercial_Negocio.Servicios
             return asientos;
         }
 
-
         // Cambia los datos de un asiento
         public string Actualizar(Asiento a)
         {

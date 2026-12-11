@@ -1,6 +1,6 @@
 ﻿namespace Cine_Centro_Comercial_Negocio.Utilidades
 {
-    // Un boleto con los nombres, para mostrar en la tabla
+    // Un boleto con los nombres para mostrar en la tabla
     public class BoletoLista
     {
         public int Id { get; set; }

@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 
 namespace Cine_Centro_Comercial_Datos.Modelos
 {
-    // Una película proyectada en una sala a cierta hora
     public class Funcion
     {
         public int Id { get; set; }
