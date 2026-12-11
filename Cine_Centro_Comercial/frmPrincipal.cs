@@ -85,5 +85,10 @@ namespace Cine_Centro_Comercial
         {
             AbrirPantalla(new frmVenta(), btnVenta);
         }
+
+        private void btnBoletos_Click(object sender, EventArgs e)
+        {
+            AbrirPantalla(new frmBoletos(), btnBoletos);
+        }
     }
 }

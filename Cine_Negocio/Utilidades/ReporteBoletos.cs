@@ -142,7 +142,7 @@ namespace Cine_Centro_Comercial_Negocio.Utilidades
                     await archivo.WriteLineAsync(lineas[i]);
 
                     // Pausa corta para que se pueda ver el progreso y cancelar
-                    await Task.Delay(100, cancelacion);
+                    await Task.Delay(500, cancelacion);
 
                     // Avisa el porcentaje que lleva
                     progreso.Report((i + 1) * 100 / lineas.Length);

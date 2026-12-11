@@ -157,6 +157,7 @@
             btnBoletos.Text = "Boletos vendidos";
             btnBoletos.TextAlign = ContentAlignment.MiddleLeft;
             btnBoletos.UseVisualStyleBackColor = true;
+            btnBoletos.Click += btnBoletos_Click;
             // 
             // btnPeliculas
             // 

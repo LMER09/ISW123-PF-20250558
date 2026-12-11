@@ -268,3 +268,12 @@
 
 - Commit: "Pantalla de Venta de boletos"
 
+## 2026-12-10
+- Hice: la pantalla de Boletos vendidos con filtro por cliente, anular boleto y exportar el reporte con barra de progreso y cancelar.
+
+- Problema: no podia probar el boton Cancelar porque el reporte terminaba muy rapido.
+
+- Como lo resolvi: subi la pausa entre lineas de 100 a 500 milisegundos.
+
+- Commit: "Pantalla Boletos vendidos con reporte"
+
