@@ -75,7 +75,7 @@ Rutas dentro de las carpetas `Cine_Centro_Comercial_Datos` (Datos), `Cine_Centro
 | Clase abstracta con dos hijas | Datos/Modelos/Sala.cs, SalaNormal.cs y SalaVIP.cs | jerarquia de salas |
 | Interfaz propia | Datos/DAL/IDescuento.cs | IDescuento |
 | IComparable | Datos/Modelos/Boleto.cs | CompareTo (ordena por fecha) |
-| IEnumerable | Datos/Modelos/Cartelera.cs | recorrido con foreach |
+| IEnumerable | Datos/Modelos/Cartelera.cs y Negocio/Servicios/FuncionBLL.cs | Cartelera se recorre con foreach en ObtenerDisponibles |
 | Atributo propio y reflection | Datos/Modelos/ColumnaAtributo.cs y ReporteBoletos.cs | ObtenerColumnas |
 | Reporte con StringBuilder y formato es-DO | ReporteBoletos.cs | GenerarTexto |
 | Busqueda sin importar mayusculas | Presentacion/frmPeliculas.cs y Negocio/Servicios/FuncionBLL.cs | txtBuscar_TextChanged y ObtenerLista |
