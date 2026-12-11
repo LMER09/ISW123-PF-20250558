@@ -99,12 +99,12 @@ namespace Cine_Centro_Comercial_Negocio.Servicios
                         item.Pelicula = p.Titulo;
                     }
                 }
-
                 foreach (Sala s in salas)
                 {
                     if (s.Id == f.SalaId)
                     {
                         item.Sala = s.Nombre;
+                        item.TipoSala = s.Tipo;
                     }
                 }
 
@@ -115,6 +115,21 @@ namespace Cine_Centro_Comercial_Negocio.Servicios
             }
 
             return lista;
+        }
+        // Devuelve las funciones que todavia no han empezado
+        public List<FuncionLista> ObtenerDisponibles()
+        {
+            List<FuncionLista> disponibles = new List<FuncionLista>();
+
+            foreach (FuncionLista f in ObtenerLista(""))
+            {
+                if (f.FechaHora > DateTime.Now)
+                {
+                    disponibles.Add(f);
+                }
+            }
+
+            return disponibles;
         }
 
         // Cambia los datos de una funcion

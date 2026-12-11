@@ -20,14 +20,36 @@ namespace Cine_Centro_Comercial_Negocio.Servicios
             List<Boleto> vendidos = boletoDAL.ObtenerPorFuncion(funcion.Id);
             return asientos.Count > 0 && vendidos.Count >= asientos.Count;
         }
+        // Total de la compra, cada boleto segun su tipo de cliente
+        public decimal CalcularTotal(TipoSala tipoSala, DateTime fecha, List<TipoCliente> clientes)
+        {
+            decimal total = 0;
+            foreach (TipoCliente cliente in clientes)
+            {
+                total += calculadora.CalcularPrecio(tipoSala, cliente, fecha);
+            }
+            return total;
+        }
+
+        // Cuanto se ahorra el cliente con los descuentos
+        public decimal CalcularDescuento(TipoSala tipoSala, DateTime fecha, List<TipoCliente> clientes)
+        {
+            decimal sinDescuento = calculadora.PrecioBase(tipoSala) * clientes.Count;
+            return sinDescuento - CalcularTotal(tipoSala, fecha, clientes);
+        }
 
         // Vende uno o varios boletos de una misma compra
-        public List<Boleto> VenderBoletos(Funcion funcion, Pelicula pelicula, TipoSala tipoSala, List<int> asientosIds, TipoCliente cliente)
+        public List<Boleto> VenderBoletos(Funcion funcion, Pelicula pelicula, TipoSala tipoSala, List<int> asientosIds, List<TipoCliente> clientes)
         {
             // Debe elegir al menos un asiento
             if (asientosIds.Count == 0)
             {
                 throw new ArgumentException("Debe elegir al menos un asiento.");
+            }
+            // Debe haber un tipo de cliente por cada asiento
+            if (clientes.Count != asientosIds.Count)
+            {
+                throw new ArgumentException("La cantidad de clientes debe ser igual a la de asientos.");
             }
 
             // No se vende si la funcion esta agotada
@@ -37,9 +59,12 @@ namespace Cine_Centro_Comercial_Negocio.Servicios
             }
 
             // Los menores no pueden comprar para peliculas de adultos
-            if (cliente == TipoCliente.Menores && pelicula.Clasificacion == "18+")
+            foreach (TipoCliente cliente in clientes)
             {
-                throw new InvalidOperationException("Los menores no pueden comprar para esta pelicula.");
+                if (cliente == TipoCliente.Menores && pelicula.Clasificacion == "18+")
+                {
+                    throw new InvalidOperationException("Los menores no pueden comprar para esta pelicula.");
+                }
             }
 
             // El asiento debe ser de la sala de la funcion
@@ -72,13 +97,11 @@ namespace Cine_Centro_Comercial_Negocio.Servicios
                     }
                 }
             }
-
-            decimal precio = calculadora.CalcularPrecio(tipoSala, cliente, funcion.FechaHora);
-
             var lista = new List<Boleto>();
-            foreach (int asientoId in asientosIds)
+            for (int i = 0; i < asientosIds.Count; i++)
             {
-                var boleto = new Boleto(funcion.Id, asientoId, cliente, precio);
+                decimal precio = calculadora.CalcularPrecio(tipoSala, clientes[i], funcion.FechaHora);
+                var boleto = new Boleto(funcion.Id, asientosIds[i], clientes[i], precio);
                 boletoDAL.Insertar(boleto);
                 lista.Add(boleto);
             }

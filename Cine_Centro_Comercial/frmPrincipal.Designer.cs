@@ -142,6 +142,7 @@
             btnVenta.Text = "Venta de boletos";
             btnVenta.TextAlign = ContentAlignment.MiddleLeft;
             btnVenta.UseVisualStyleBackColor = true;
+            btnVenta.Click += btnVenta_Click;
             // 
             // btnBoletos
             // 

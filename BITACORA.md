@@ -258,3 +258,13 @@
 
 - Commit: "Pantalla de Funciones con buscador"
 
+## 2026-12-10
+
+- Hice: la pantalla de Venta de boletos con asientos, total y aviso de funcion agotada.
+
+- Problema: la parte de abajo se veia cortada.
+
+- Como lo resolvi: baje la altura de los paneles.
+
+- Commit: "Pantalla de Venta de boletos"
+

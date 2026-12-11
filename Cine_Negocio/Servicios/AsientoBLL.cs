@@ -64,6 +64,26 @@ namespace Cine_Centro_Comercial_Negocio.Servicios
             }
             return libres;
         }
+        // Devuelve todos los asientos de la sala, marcando los vendidos de esa funcion
+        public List<Asiento> ObtenerMapa(int funcionId, int salaId)
+        {
+            List<Boleto> vendidos = boletoDAL.ObtenerPorFuncion(funcionId);
+            List<Asiento> asientos = dal.ObtenerPorSala(salaId);
+
+            foreach (Asiento a in asientos)
+            {
+                foreach (Boleto b in vendidos)
+                {
+                    if (b.AsientoId == a.Id)
+                    {
+                        a.Estado = EstadoAsiento.Vendido;
+                    }
+                }
+            }
+
+            return asientos;
+        }
+
 
         // Cambia los datos de un asiento
         public string Actualizar(Asiento a)
